@@ -1,88 +1,105 @@
-Page 3
+
 <!DOCTYPE html>
 <html lang="ta">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>மரம் நடுதல்</title>
-    <style>
-        body {
-            margin: 0;
-            text-align: center;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(#b9ecff, #eaffd0);
-            min-height: 100vh;
-            color: #245b25;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>மரம் நடும் விழா</title>
 
-        h1 {
-            padding-top: 35px;
-            font-size: 30px;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        .scene {
-            margin-top: 65px;
-            height: 260px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-        }
+body {
+    margin: 0;
+    background: #183c22;
+    font-family: Arial, sans-serif;
+}
 
-        .tree {
-            font-size: 110px;
-            animation: grow 5s ease-in-out infinite;
-            transform-origin: bottom;
-        }
+.scene {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    overflow: hidden;
+}
 
-        .ground {
-            width: 230px;
-            height: 18px;
-            background: #79502b;
-            border-radius: 50%;
-        }
+.scene img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
 
-        @keyframes grow {
-            0% {
-                transform: scale(0.15);
-            }
+.leaf {
+    position: absolute;
+    top: -35px;
+    font-size: 22px;
+    pointer-events: none;
+    animation: fall 9s linear infinite;
+}
 
-            65% {
-                transform: scale(1.15);
-            }
+.leaf:nth-child(2) {
+    left: 15%;
+    animation-delay: 1s;
+}
 
-            100% {
-                transform: scale(1);
-            }
-        }
+.leaf:nth-child(3) {
+    left: 40%;
+    animation-delay: 4s;
+}
 
-        p {
-            font-size: 20px;
-            padding: 15px;
-        }
+.leaf:nth-child(4) {
+    left: 70%;
+    animation-delay: 2s;
+}
 
-        button {
-            background: #267c35;
-            color: white;
-            border: none;
-            border-radius: 12px;
-            padding: 14px 28px;
-            font-size: 18px;
-            margin: 20px;
-        }
-    </style>
+.leaf:nth-child(5) {
+    left: 90%;
+    animation-delay: 6s;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(900px) rotate(300deg);
+        opacity: 0;
+    }
+}
+
+.next {
+    position: absolute;
+    left: 54%;
+    top: 80%;
+    width: 39%;
+    height: 14%;
+    display: block;
+    z-index: 5;
+}
+</style>
 </head>
 
 <body>
-    <h1>🌱 மரம் நடும் விழா 🌱</h1>
-    <div class="scene">
-        <div class="tree">🌳</div>
-        <div class="ground"></div>
-    </div>
-    <h2>இன்று ஒரு மரம் நடுவோம்!</h2>
-    <p>மரம் வளர்ப்போம்... மழை பெறுவோம்...<br> இயற்கையைப் பாதுகாப்போம்!</p> <button
-        onclick="window.location.href='page4.html'"> அடுத்த பக்கம் செல்லுங்கள் </button>
-</body>
 
+<div class="scene">
+
+    <img src="maram.png" alt="மரம் நடும் விழா">
+
+    <div class="leaf">🍃</div>
+    <div class="leaf">🌿</div>
+    <div class="leaf">🍃</div>
+    <div class="leaf">🌿</div>
+
+    <a class="next" href="page4.html"
+       aria-label="அடுத்த பக்கம் செல்லுங்கள்"></a>
+
+</div>
+
+</body>
 </html>
