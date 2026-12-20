@@ -1,51 +1,133 @@
-Page 2
 <!DOCTYPE html>
 <html lang="ta">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>இறை வழிபாடு</title>
-    <style>
-        body {
-            margin: 0;
-            background: linear-gradient(#fff1c9, #f5a623);
-            text-align: center;
-            font-family: Arial, sans-serif;
-            padding: 40px 15px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>இறை வழிபாடு</title>
 
-        h1 {
-            color: #8b2500;
-            font-size: 32px;
-        }
+<style>
+* { box-sizing: border-box; }
 
-        h2 {
-            color: #5c2500;
-        }
+body {
+    margin: 0;
+    background: #160900;
+    color: #fff1c2;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
 
-        .god {
-            font-size: 100px;
-            animation: glow 2s infinite alternate;
-        }
+.temple {
+    position: relative;
+    min-height: 100vh;
+    padding: 20px 12px 45px;
+    overflow: hidden;
+    background: radial-gradient(ellipse, #8c3e08, #2b1000 75%);
+}
 
-        @keyframes glow {
-            from {
-                transform: scale(1);
-            }
+h1 {
+    color: #ffd76a;
+    font-size: 30px;
+    text-shadow: 0 0 15px #ff9d00;
+    margin: 15px 0 22px;
+    animation: titleGlow 2s infinite alternate;
+}
 
-            to {
-                transform: scale(1.12);
-            }
-        }
-    </style>
+@keyframes titleGlow {
+    from { text-shadow: 0 0 8px #ff9d00; }
+    to { text-shadow: 0 0 25px #ffe18a; }
+}
+
+.ganesha {
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin: auto;
+    border: 3px solid #e9b84d;
+    border-radius: 15px;
+    box-shadow: 0 0 30px #ffb52e;
+    animation: appear 2s ease, shine 3s infinite alternate;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.88); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shine {
+    from { box-shadow: 0 0 15px #d78b16; }
+    to { box-shadow: 0 0 40px #ffe28a; }
+}
+
+.message {
+    color: #ffe49b;
+    font-size: 20px;
+    line-height: 1.8;
+    margin: 22px 5px;
+}
+
+.next {
+    display: inline-block;
+    padding: 16px 25px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, #a51c00, #f28b00);
+    color: white;
+    border: 2px solid #ffdc70;
+    border-radius: 40px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 0 20px #ffb52e;
+    animation: buttonGlow 2s infinite alternate;
+}
+
+@keyframes buttonGlow {
+    from { box-shadow: 0 0 10px #ff9b00; }
+    to { box-shadow: 0 0 30px #ffe18a; }
+}
+
+.petal {
+    position: absolute;
+    top: -30px;
+    color: #ff8db4;
+    font-size: 22px;
+    animation: fall 7s linear infinite;
+    pointer-events: none;
+}
+
+.p1 { left: 10%; animation-delay: 0s; }
+.p2 { left: 30%; animation-delay: 2s; }
+.p3 { left: 70%; animation-delay: 1s; }
+.p4 { left: 90%; animation-delay: 4s; }
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
 </head>
 
 <body>
-    <h1>🙏 இறை வழிபாடு 🙏</h1>
-    <div class="god">🕉️</div>
-    <h2>விநாயகர் துணை</h2>
-    <p>இறைவனை வணங்கி விழாவைத் தொடங்குவோம்.</p>
-</body>
+<div class="temple">
 
+<div class="petal p1">🌺</div>
+<div class="petal p2">🌸</div>
+<div class="petal p3">🌺</div>
+<div class="petal p4">🌸</div>
+
+<h1>🙏 இறை வழிபாடு 🙏</h1>
+
+<img class="ganesha"
+src="vinayagar.png"
+alt="விநாயகர் திருக்கோலம்">
+
+<div class="message">
+<strong>விநாயகர் துணை</strong><br>
+இறைவனை வணங்கி விழாவைத் தொடங்குவோம்.
+</div>
+
+<a class="next" href="page3.html">
+🌱 மரம் நடும் விழாவிற்குச் செல்ல ➜
+</a>
+
+</div>
+</body>
 </html>
