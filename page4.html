@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>பொங்கல் விழா - Grand Celebration</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+            font-family: Georgia, serif;
+            color: #fff4c5;
+            background: radial-gradient(ellipse at center, #8e3109 0%, #481000 65%, #210500 100%);
+        }
+
+        .frame {
+            min-height: 100vh;
+            padding: 18px;
+            border: 7px double #e7bd55;
+            outline: 2px solid #a96b13;
+            outline-offset: -13px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .top {
+            color: #ffdb75;
+            font-size: 17px;
+            letter-spacing: 3px;
+            margin-top: 24px;
+            animation: glow 2s infinite alternate;
+        }
+
+        h1 {
+            font-size: clamp(30px, 7vw, 52px);
+            line-height: 1.5;
+            margin: 20px 0 5px;
+            color: #ffe49a;
+            text-shadow: 0 0 8px #ffbd35, 0 0 25px #ff8c00;
+            animation: titleGlow 2s infinite alternate;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #ffd98c;
+        }
+
+        .ornament {
+            color: #ffcf62;
+            font-size: 28px;
+            letter-spacing: 8px;
+            margin: 15px 0;
+        }
+
+        .stage {
+            position: relative;
+            height: 260px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pot {
+            font-size: 125px;
+            position: relative;
+            z-index: 2;
+            animation: potBounce 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px #ffb52e);
+        }
+
+        .steam {
+            position: absolute;
+            top: 8px;
+            font-size: 35px;
+            animation: steam 2s ease-in-out infinite;
+        }
+
+        .steam.one {
+            margin-left: -55px;
+        }
+
+        .steam.two {
+            animation-delay: .6s;
+        }
+
+        .steam.three {
+            margin-left: 55px;
+            animation-delay: 1.2s;
+        }
+
+        @keyframes steam {
+            0% {
+                transform: translateY(80px) scale(.5);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-45px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        @keyframes potBounce {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-2deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(2deg);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 4px gold;
+            }
+
+            to {
+                text-shadow: 0 0 20px gold;
+            }
+        }
+
+        @keyframes titleGlow {
+            from {
+                text-shadow: 0 0 8px #ffbd35;
+            }
+
+            to {
+                text-shadow: 0 0 28px #ffae00, 0 0 45px #ffdc73;
+            }
+        }
+
+        .flowers {
+            position: fixed;
+            top: -30px;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+            font-size: 25px;
+            animation: fall 8s linear infinite;
+            z-index: 3;
+        }
+
+        .flowers.second {
+            animation-delay: 3s;
+            left: 45%;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-30px) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .sugar {
+            font-size: 34px;
+            margin: 8px 0;
+            animation: sway 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes sway {
+            from {
+                transform: rotate(-5deg);
+            }
+
+            to {
+                transform: rotate(5deg);
+            }
+        }
+
+        .message {
+            font-size: 19px;
+            line-height: 1.9;
+            color: #ffe5aa;
+            margin: 10px;
+        }
+
+        button {
+            padding: 16px 30px;
+            margin: 22px 0 35px;
+            border: 2px solid #fff0a3;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #ffdf70, #d78a0a, #ffdf70);
+            color: #581700;
+            font-size: 19px;
+            font-weight: bold;
+            box-shadow: 0 0 18px #ffb52e;
+            animation: buttonGlow 2s infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes buttonGlow {
+            from {
+                box-shadow: 0 0 8px #ffb52e;
+            }
+
+            to {
+                box-shadow: 0 0 30px #ffdb75;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="flowers">🌸 🌼 ✨ 🌺 🌸 🌼 ✨ 🌺</div>
+    <div class="flowers second">🌼 ✨ 🌸 🌺 🌼 ✨ 🌸</div>
+    <div class="frame">
+        <div class="top">✦ இனிய பொங்கல் திருநாள் வாழ்த்துகள் ✦</div>
+        <div class="ornament">❖ ✨ ❖ ✨ ❖</div>
+        <h1>விழா நிகழ்ச்சிகள்</h1>
+        <div class="subtitle">28ஆம் ஆண்டு பொங்கல் விழா – 2027</div>
+        <div class="sugar">🌾 🌿 🎋 🌿 🌾</div>
+        <div class="stage">
+            <div class="steam one">✨</div>
+            <div class="steam two">💛</div>
+            <div class="steam three">✨</div>
+            <div class="pot">🏺</div>
+        </div>
+        <div class="ornament">✦ ❖ ✦ ❖ ✦</div>
+        <div class="message"> மகிழ்ச்சியும் உற்சாகமும் நிறைந்த<br> நமது பொங்கல் திருவிழாவைக் கொண்டாடுவோம்!<br>
+            விளையாட்டுப் போட்டிகள் மற்றும் கலை நிகழ்ச்சிகள்! </div>
+        <div class="sugar">🌸 🌼 🌺 🌼 🌸</div> <button onclick="window.location.href='page5.html'"> 🏆 நிகழ்ச்சிகளைக்
+            காணுங்கள் 🏆 </button>
+    </div>
+</body>
+
+</html>

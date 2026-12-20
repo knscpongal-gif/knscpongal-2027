@@ -1,0 +1,88 @@
+Page 3
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>மரம் நடுதல்</title>
+    <style>
+        body {
+            margin: 0;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(#b9ecff, #eaffd0);
+            min-height: 100vh;
+            color: #245b25;
+        }
+
+        h1 {
+            padding-top: 35px;
+            font-size: 30px;
+        }
+
+        .scene {
+            margin-top: 65px;
+            height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .tree {
+            font-size: 110px;
+            animation: grow 5s ease-in-out infinite;
+            transform-origin: bottom;
+        }
+
+        .ground {
+            width: 230px;
+            height: 18px;
+            background: #79502b;
+            border-radius: 50%;
+        }
+
+        @keyframes grow {
+            0% {
+                transform: scale(0.15);
+            }
+
+            65% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        p {
+            font-size: 20px;
+            padding: 15px;
+        }
+
+        button {
+            background: #267c35;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-size: 18px;
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🌱 மரம் நடும் விழா 🌱</h1>
+    <div class="scene">
+        <div class="tree">🌳</div>
+        <div class="ground"></div>
+    </div>
+    <h2>இன்று ஒரு மரம் நடுவோம்!</h2>
+    <p>மரம் வளர்ப்போம்... மழை பெறுவோம்...<br> இயற்கையைப் பாதுகாப்போம்!</p> <button
+        onclick="window.location.href='page4.html'"> அடுத்த பக்கம் செல்லுங்கள் </button>
+</body>
+
+</html>
