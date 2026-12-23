@@ -1,38 +1,276 @@
+
 <!DOCTYPE html>
 <html lang="ta">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>பொங்கல் விழா 2027</title>
-    <style>
-        body {
-            margin: 0;
-            background: #4b1608;
-            text-align: center;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>28ஆம் ஆண்டு பொங்கல் விழா 2027</title>
 
-        img {
-            width: 100%;
-            max-width: 600px;
-            height: auto;
-            display: block;
-            margin: auto;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        button {
-            margin: 20px;
-            padding: 15px 35px;
-            font-size: 20px;
-            background: #ffd700;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-        }
-    </style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101a15;
+    color: white;
+    overflow: hidden;
+}
+
+.presentation {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    position: relative;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(35px);
+    transition: opacity .45s ease, transform .45s ease;
+    overflow-y: auto;
+    background: #183c22;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    z-index: 2;
+}
+
+.slide img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+}
+
+.slide h1 {
+    font-size: clamp(25px, 6vw, 42px);
+    text-align: center;
+}
+
+.slide p {
+    font-size: 18px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.cover {
+    padding: 0;
+    background: #4b1608;
+}
+
+.cover img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+}
+
+.content-image {
+    width: 100%;
+    max-height: 68vh !important;
+}
+
+.nav {
+    position: fixed;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    z-index: 10;
+}
+
+.nav button {
+    border: 1px solid #d8bd76;
+    background: #183c22;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 16px;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #888;
+}
+
+.dot.active {
+    background: #ffd36a;
+    transform: scale(1.4);
+}
+
+.counter {
+    position: fixed;
+    top: 12px;
+    right: 15px;
+    z-index: 10;
+    background: #0009;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+</style>
 </head>
 
-<body> <img src="front-page.png" alt="பொங்கல் விழா அழைப்பிதழ்"> <button
-        onclick="window.location.href='page2.html'"> உள்ளே செல்லுங்கள் </button> </body>
+<body>
 
+<div class="presentation" id="presentation">
+
+    <!-- Slide 1: முகப்புப் பக்கம் -->
+    <section class="slide cover active">
+        <img src="front-page.png" alt="பொங்கல் விழா முகப்பு">
+    </section>
+
+    <!-- Slide 2: இறை வழிபாடு -->
+    <section class="slide">
+        <h1>🙏 இறை வழிபாடு 🙏</h1>
+        <img class="content-image" src="Vinayagar.png" alt="விநாயகர்">
+        <p>விநாயகர் துணை<br>இறைவனை வணங்கி விழாவைத் தொடங்குவோம்.</p>
+    </section>
+
+    <!-- Slide 3: மரம் நடும் விழா -->
+    <section class="slide">
+        <h1>🌳 மரம் நடும் விழா</h1>
+        <img class="content-image" src="maram.png" alt="மரம் நடும் விழா">
+        <p>மரம் வளர்ப்போம்... மழை பெறுவோம்...<br>இயற்கையைப் பாதுகாப்போம்!</p>
+    </section>
+
+    <!-- Slide 4: விளையாட்டுப் போட்டிகள் -->
+    <section class="slide">
+        <h1>விளையாட்டுப் போட்டிகள்</h1>
+        <img class="content-image" src="page4.png" alt="விளையாட்டுப் போட்டிகள்">
+    </section>
+
+    <!-- Slide 5: 200 மீட்டர் பெண்கள் -->
+    <section class="slide">
+        <h1>200 மீட்டர் ஓட்டப்பந்தயம்</h1>
+        <h2>பெண்கள் | வயது 13–17</h2>
+        <p>காலை 10:00 மணி</p>
+        <h3>போட்டி விதிமுறைகள்</h3>
+        <p>
+            1. Start Line-ல் தயாராக நிற்க வேண்டும்.<br>
+            2. விசில் ஒலித்ததும் ஓடத் தொடங்க வேண்டும்.<br>
+            3. 200 மீட்டர் தூரத்தை முழுமையாகக் கடக்க வேண்டும்.<br>
+            4. Finish Line-ஐ முதலில் கடப்பவர் வெற்றியாளர்.
+        </p>
+        <h3>🏆 போட்டி முடிவுகள்</h3>
+        <p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+        <p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+    </section>
+
+    <!-- Slide 6: 200 மீட்டர் ஆண்கள் -->
+    <section class="slide">
+        <h1>200 மீட்டர் ஓட்டப்பந்தயம்</h1>
+        <h2>ஆண்கள் | வயது 13–17</h2>
+        <p>காலை 10:10 மணி</p>
+        <h3>போட்டி விதிமுறைகள்</h3>
+        <p>
+            1. Start Line-ல் தயாராக நிற்க வேண்டும்.<br>
+            2. விசில் ஒலித்ததும் ஓடத் தொடங்க வேண்டும்.<br>
+            3. 200 மீட்டர் தூரத்தை முழுமையாகக் கடக்க வேண்டும்.<br>
+            4. Finish Line-ஐ முதலில் கடப்பவர் வெற்றியாளர்.
+        </p>
+        <h3>🏆 போட்டி முடிவுகள்</h3>
+        <p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+        <p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+    </section>
+
+</div>
+
+<div class="counter" id="counter">1 / 6</div>
+
+<div class="nav">
+    <button onclick="previousSlide()">❮</button>
+    <div class="dots" id="dots"></div>
+    <button onclick="nextSlide()">❯</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+const dotsBox = document.getElementById("dots");
+const counter = document.getElementById("counter");
+
+let current = 0;
+let startX = 0;
+let endX = 0;
+
+slides.forEach((slide, index) => {
+    const dot = document.createElement("span");
+    dot.className = "dot" + (index === 0 ? " active" : "");
+    dot.onclick = () => showSlide(index);
+    dotsBox.appendChild(dot);
+});
+
+function showSlide(index) {
+    if (index < 0 || index >= slides.length) return;
+
+    slides[current].classList.remove("active");
+    dotsBox.children[current].classList.remove("active");
+
+    current = index;
+
+    slides[current].classList.add("active");
+    dotsBox.children[current].classList.add("active");
+    counter.textContent = (current + 1) + " / " + slides.length;
+}
+
+function nextSlide() {
+    if (current < slides.length - 1) showSlide(current + 1);
+}
+
+function previousSlide() {
+    if (current > 0) showSlide(current - 1);
+}
+
+const presentation = document.getElementById("presentation");
+
+presentation.addEventListener("touchstart", e => {
+    startX = e.changedTouches[0].screenX;
+}, {passive: true});
+
+presentation.addEventListener("touchend", e => {
+    endX = e.changedTouches[0].screenX;
+    const distance = endX - startX;
+
+    if (Math.abs(distance) > 60) {
+        if (distance < 0) nextSlide();
+        else previousSlide();
+    }
+}, {passive: true});
+
+document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") nextSlide();
+    if (e.key === "ArrowLeft") previousSlide();
+});
+</script>
+
+</body>
 </html>
