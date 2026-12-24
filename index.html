@@ -1,282 +1,529 @@
-
 <!DOCTYPE html>
 <html lang="ta">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>28ஆம் ஆண்டு பொங்கல் விழா 2027</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #101a15;
-    color: white;
-    overflow: hidden;
-}
-
-.presentation {
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    position: relative;
-    overflow: hidden;
-}
-
-.slide {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(35px);
-    transition: opacity .45s ease, transform .45s ease;
-    overflow-y: auto;
-    background: #183c22;
-}
-
-.slide.active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
-    z-index: 2;
-}
-
-.slide img {
-    max-width: 100%;
-    max-height: 78vh;
-    object-fit: contain;
-    display: block;
-    border-radius: 8px;
-}
-
-.slide h1 {
-    font-size: clamp(25px, 6vw, 42px);
-    text-align: center;
-}
-
-.slide p {
-    font-size: 18px;
-    line-height: 1.7;
-    text-align: center;
-}
-
-.cover {
-    padding: 0;
-    background: #4b1608;
-}
-
-.cover img {
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    object-fit: contain;
-}
-
-.content-image {
-    width: 100%;
-    max-height: 68vh !important;
-}
-
-.nav {
-    position: fixed;
-    bottom: 12px;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 13px;
-    z-index: 10;
-}
-
-.nav button {
-    border: 1px solid #d8bd76;
-    background: #183c22;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 25px;
-    font-size: 16px;
-}
-
-.dots {
-    display: flex;
-    gap: 6px;
-}
-
-.dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #888;
-}
-
-.dot.active {
-    background: #ffd36a;
-    transform: scale(1.4);
-}
-
-.counter {
-    position: fixed;
-    top: 12px;
-    right: 15px;
-    z-index: 10;
-    background: #0009;
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 13px;
-}
-
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101a15;color:white;overflow:hidden}
+.presentation{width:100%;height:100vh;height:100dvh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transform:translateX(35px);transition:opacity .45s ease,transform .45s ease;overflow-y:auto;background:#183c22}
+.slide.active{opacity:1;visibility:visible;transform:translateX(0);z-index:2}
+.slide img{max-width:100%;max-height:78vh;object-fit:contain;display:block;border-radius:8px}
+.slide h1{font-size:clamp(25px,6vw,42px);text-align:center}
+.slide h2,.slide h3{text-align:center}
+.slide p{font-size:18px;line-height:1.7;text-align:center}
+.cover{padding:0;background:#4b1608}
+.cover img{width:100%;height:100%;max-height:none;object-fit:contain}
+.content-image{width:100%;max-height:68vh!important}
+.nav{position:fixed;bottom:12px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:13px;z-index:10}
+.nav button{border:1px solid #d8bd76;background:#183c22;color:white;padding:10px 18px;border-radius:25px;font-size:16px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:55vw}
+.dot{width:8px;height:8px;border-radius:50%;background:#888}
+.dot.active{background:#ffd36a;transform:scale(1.4)}
+.counter{position:fixed;top:12px;right:15px;z-index:10;background:#0009;padding:7px 12px;border-radius:20px;font-size:13px}
+.slide:not(.cover){justify-content:safe center;padding-bottom:80px}
+.slide>*{flex-shrink:0}
 </style>
 </head>
-
 <body>
-
 <div class="presentation" id="presentation">
-
-    <!-- Slide 1: முகப்புப் பக்கம் -->
-    <section class="slide cover active">
-        <img src="front-page.png" alt="பொங்கல் விழா முகப்பு">
-    </section>
-
-    <!-- Slide 2: இறை வழிபாடு -->
-    <section class="slide">
-        <h1>🙏 இறை வழிபாடு 🙏</h1>
-        <img class="content-image" src="vinayagar.png" alt="விநாயகர்">
-        <p>விநாயகர் துணை<br>இறைவனை வணங்கி விழாவைத் தொடங்குவோம்.</p>
-    </section>
-
-    <!-- Slide 3: மரம் நடும் விழா -->
-    <section class="slide">
-        <h1>🌳 மரம் நடும் விழா</h1>
-        <img class="content-image" src="maram.png" alt="மரம் நடும் விழா">
-        <p>மரம் வளர்ப்போம்... மழை பெறுவோம்...<br>இயற்கையைப் பாதுகாப்போம்!</p>
-    </section>
-
-    <!-- Slide 4: விளையாட்டுப் போட்டிகள் -->
-    <section class="slide">
-        <h1>விளையாட்டுப் போட்டிகள்</h1>
-        <img class="content-image" src="page4.png" alt="விளையாட்டுப் போட்டிகள்">
-    </section>
-
-    <!-- Slide 5: 200 மீட்டர் பெண்கள் -->
-    <section class="slide">
-        <h1>200 மீட்டர் ஓட்டப்பந்தயம்</h1>
-        <h2>பெண்கள் | வயது 13–17</h2>
-        <p>காலை 10:00 மணி</p>
-        <img src="200m-race.gif"
-           alt="பெண்கள் 200 மீட்டர் ஓட்டப்பந்தயம்"
-           style="width:100%; max-width:600px; max-height:45vh; object-fit:contain;">
-        <h3>போட்டி விதிமுறைகள்</h3>
-        <p>
-            1. Start Line-ல் தயாராக நிற்க வேண்டும்.<br>
-            2. விசில் ஒலித்ததும் ஓடத் தொடங்க வேண்டும்.<br>
-            3. 200 மீட்டர் தூரத்தை முழுமையாகக் கடக்க வேண்டும்.<br>
-            4. Finish Line-ஐ முதலில் கடப்பவர் வெற்றியாளர்.
-        </p>
-        <h3>🏆 போட்டி முடிவுகள்</h3>
-        <p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
-        <p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
-    </section>
-
-    <!-- Slide 6: 200 மீட்டர் ஆண்கள் -->
-    <section class="slide">
-        <h1>200 மீட்டர் ஓட்டப்பந்தயம்</h1>
-        <h2>ஆண்கள் | வயது 13–17</h2>
-        <p>காலை 10:10 மணி</p>
-        <img src="200m-race.gif"
-             alt="ஆண்கள் 200 மீட்டர் ஓட்டப்பந்தயம்"
-             style="width:100%; max-width:600px; max-height:45vh; object-fit:contain;">
-        <h3>போட்டி விதிமுறைகள்</h3>
-        <p>
-            1. Start Line-ல் தயாராக நிற்க வேண்டும்.<br>
-            2. விசில் ஒலித்ததும் ஓடத் தொடங்க வேண்டும்.<br>
-            3. 200 மீட்டர் தூரத்தை முழுமையாகக் கடக்க வேண்டும்.<br>
-            4. Finish Line-ஐ முதலில் கடப்பவர் வெற்றியாளர்.
-        </p>
-        <h3>🏆 போட்டி முடிவுகள்</h3>
-        <p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
-        <p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
-    </section>
-
+<section class="slide cover active">
+<img src="front-page.png" alt="பொங்கல் விழா முகப்பு">
+</section>
+<section class="slide">
+<h1>🙏 இறை வழிபாடு 🙏</h1>
+<img class="content-image" src="vinayagar.png" alt="விநாயகர்">
+<p>விநாயகர் துணை<br>இறைவனை வணங்கி விழாவைத் தொடங்குவோம்.</p>
+</section>
+<section class="slide">
+<h1>🌳 மரம் நடும் விழா</h1>
+<img class="content-image" src="maram.png" alt="மரம் நடும் விழா">
+<p>மரம் வளர்ப்போம்... மழை பெறுவோம்...<br>இயற்கையைப் பாதுகாப்போம்!</p>
+</section>
+<section class="slide">
+<h1>நிகழ்ச்சி நிரல் – ஜனவரி 15</h1>
+<p><b>9:05 AM</b> – இறைவழிபாடு</p>
+<p><b>9:30 AM</b> – வரவேற்பு மற்றும் மரம் நடும் விழா</p>
+<p><b>9:45 AM</b> – விளையாட்டு விழா துவக்கம்</p>
+<p><b>10:00 AM</b> – 200 மீட்டர் ஓட்டம் (13–17 வயது பெண்கள்)</p>
+<p><b>10:10 AM</b> – 200 மீட்டர் ஓட்டம் (13–17 வயது ஆண்கள்)</p>
+<p><b>10:20 AM</b> – 100 மீட்டர் ஓட்டம் (8–12 வயது பெண்கள்)</p>
+<p><b>10:30 AM</b> – 100 மீட்டர் ஓட்டம் (8–12 வயது ஆண்கள்)</p>
+<p><b>10:45 AM</b> – மாரத்தான் (18 வயதுக்கு மேற்பட்டோர்)</p>
+<p><b>11:00 AM</b> – லப்பர் பந்து, லப்பர் பலூன் (3–7 வயதுக்குட்பட்டோர்)</p>
+<p><b>11:15 AM</b> – ஸ்பூன் பந்து, டம்ளர் (3–7 வயதுக்குட்பட்டோர்)</p>
+<p><b>11:30 AM</b> – தண்ணி லாரி (13–17 வயதுக்குட்பட்ட பெண்கள்)</p>
+<p><b>11:45 AM</b> – தண்ணி லாரி (13–17 வயதுக்குட்பட்ட ஆண்கள்)</p>
+<p><b>12:00 PM</b> – தேடினேன் கிடைத்தது (18 வயதுக்கு மேற்பட்டோர்)</p>
+<p><b>1:00 PM</b> – மதிய உணவு இடைவேளை</p>
+<p><b>2:00 PM</b> – ஊதி தள்ளு (8–12 வயதுக்குட்பட்டோர்)</p>
+<p><b>2:15 PM</b> – வர்ணனை இங்கே வாலி எங்கே (20 வயதுக்கு மேற்பட்டோர்)</p>
+<p><b>3:00 PM</b> – புடிச்சுக்கோ கடிச்சுக்கோ (11–15 வயதுக்குட்பட்ட ஆண்கள்)</p>
+<p><b>3:15 PM</b> – ஏலேலோ ஐலசா (18 வயதுக்கு மேற்பட்ட பெண்கள்)</p>
+<p><b>3:45 PM</b> – தமிழன் என்று சொல்லடா (5–10 வயதுக்குட்பட்டோர்)</p>
+<p><b>4:00 PM</b> – குடிப்பதற்கு மனம் இருந்தால் (20 வயதுக்கு மேற்பட்டோர்)</p>
+<p><b>4:15 PM</b> – ஒற்றைக் கால் குதிரை (18 வயதுக்கு மேற்பட்ட ஆண்கள்)</p>
+<p><b>4:45 PM</b> – பாட்டுக்குப் பாட்டு (18 வயதுக்கு மேற்பட்டோர்)</p>
+<p><b>5:15 PM</b> – சுத்தி சுத்தி வந்தீங்க (18 வயதுக்கு மேற்பட்ட ஆண்கள்)</p>
+<p><b>5:45 PM</b> – தலைக்கு வந்தது தலப்பாவோட போச்சு (18 வயதுக்கு மேற்பட்ட பெண்கள்)</p>
+<p><b>6:00 PM</b> – மௌனம் பேசியதே (18 வயதுக்கு மேற்பட்டோர்)</p>
+<p><b>6:30 PM</b> – அரும்புகளின் அலங்காரம் (3–8 வயதுக்குட்பட்டோர்)</p>
+<p><b>7:00 PM</b> – திருமணம் ஆனவர்களுக்கு பரிசளிப்பு</p>
+<p><b>7:15 PM</b> – நீதானா அந்த குயில் (அனைவரும்)</p>
+<p><b>8:00 PM</b> – அன்னதானம்</p>
+</section>
+<section class="slide">
+<h1>விளையாட்டுப் போட்டிகள்</h1>
+<img class="content-image" src="page4.png" alt="விளையாட்டுப் போட்டிகள்">
+</section>
+<section class="slide">
+<h1>200 மீட்டர் ஓட்டப்பந்தயம்</h1>
+<h2>பெண்கள் | வயது 13–17</h2>
+<p>காலை 10:00 மணி</p>
+<img src="200m-race.gif" alt="பெண்கள் 200 மீட்டர் ஓட்டப்பந்தயம்" style="width:100%;max-width:600px;max-height:45vh;object-fit:contain;">
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>1. Start Line-ல் தயாராக நிற்க வேண்டும்.<br>2. விசில் ஒலித்ததும் ஓடத் தொடங்க வேண்டும்.<br>3. 200 மீட்டர் தூரத்தை முழுமையாகக் கடக்க வேண்டும்.<br>4. Finish Line-ஐ முதலில் கடப்பவர் வெற்றியாளர்.</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>200 மீட்டர் ஓட்டப்பந்தயம்</h1>
+<h2>ஆண்கள் | வயது 13–17</h2>
+<p>காலை 10:10 மணி</p>
+<img src="200m-race.gif" alt="ஆண்கள் 200 மீட்டர் ஓட்டப்பந்தயம்" style="width:100%;max-width:600px;max-height:45vh;object-fit:contain;">
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>1. Start Line-ல் தயாராக நிற்க வேண்டும்.<br>2. விசில் ஒலித்ததும் ஓடத் தொடங்க வேண்டும்.<br>3. 200 மீட்டர் தூரத்தை முழுமையாகக் கடக்க வேண்டும்.<br>4. Finish Line-ஐ முதலில் கடப்பவர் வெற்றியாளர்.</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>100 மீட்டர் ஓட்டம்</h1>
+<h2>8–12 வயது பெண்கள்</h2>
+<p>10:20 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>100 மீட்டர் ஓட்டம்</h1>
+<h2>8–12 வயது ஆண்கள்</h2>
+<p>10:30 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>மாரத்தான்</h1>
+<h2>18 வயதுக்கு மேற்பட்டோர்</h2>
+<p>10:45 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>லப்பர் பந்து, லப்பர் பலூன்</h1>
+<h2>3–7 வயதுக்குட்பட்டோர்</h2>
+<p>11:00 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>ஸ்பூன் பந்து, டம்ளர்</h1>
+<h2>3–7 வயதுக்குட்பட்டோர்</h2>
+<p>11:15 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>தண்ணி லாரி</h1>
+<h2>13–17 வயதுக்குட்பட்ட பெண்கள்</h2>
+<p>11:30 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>தண்ணி லாரி</h1>
+<h2>13–17 வயதுக்குட்பட்ட ஆண்கள்</h2>
+<p>11:45 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>தேடினேன் கிடைத்தது</h1>
+<h2>18 வயதுக்கு மேற்பட்டோர்</h2>
+<p>12:00 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>ஊதி தள்ளு</h1>
+<h2>8–12 வயதுக்குட்பட்டோர்</h2>
+<p>2:00 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>வர்ணனை இங்கே வாலி எங்கே</h1>
+<h2>20 வயதுக்கு மேற்பட்டோர்</h2>
+<p>2:15 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>புடிச்சுக்கோ கடிச்சுக்கோ</h1>
+<h2>11–15 வயதுக்குட்பட்ட ஆண்கள்</h2>
+<p>3:00 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>ஏலேலோ ஐலசா</h1>
+<h2>18 வயதுக்கு மேற்பட்ட பெண்கள்</h2>
+<p>3:15 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>தமிழன் என்று சொல்லடா</h1>
+<h2>5–10 வயதுக்குட்பட்டோர்</h2>
+<p>3:45 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>குடிப்பதற்கு மனம் இருந்தால்</h1>
+<h2>20 வயதுக்கு மேற்பட்டோர்</h2>
+<p>4:00 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>ஒற்றைக் கால் குதிரை</h1>
+<h2>18 வயதுக்கு மேற்பட்ட ஆண்கள்</h2>
+<p>4:15 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>பாட்டுக்குப் பாட்டு</h1>
+<h2>18 வயதுக்கு மேற்பட்டோர்</h2>
+<p>4:45 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>சுத்தி சுத்தி வந்தீங்க</h1>
+<h2>18 வயதுக்கு மேற்பட்ட ஆண்கள்</h2>
+<p>5:15 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>தலைக்கு வந்தது தலப்பாவோட போச்சு</h1>
+<h2>18 வயதுக்கு மேற்பட்ட பெண்கள்</h2>
+<p>5:45 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>மௌனம் பேசியதே</h1>
+<h2>18 வயதுக்கு மேற்பட்டோர்</h2>
+<p>6:00 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>அரும்புகளின் அலங்காரம்</h1>
+<h2>3–8 வயதுக்குட்பட்டோர்</h2>
+<p>6:30 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>நீதானா அந்த குயில்</h1>
+<h2>அனைவரும்</h2>
+<p>7:15 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>நிகழ்ச்சி நிரல் – ஜனவரி 16</h1>
+<p><b>9:00 AM</b> – அழியாத கோலங்கள் (விழா மேடையில்)</p>
+<p><b>9:10 AM</b> – தட்டி தட்டி சேர்த்தேன் (13–17 வயதுக்குட்பட்ட பெண்கள்)</p>
+<p><b>9:20 AM</b> – தட்டி தட்டி சேர்த்தேன் (13–17 வயதுக்குட்பட்ட ஆண்கள்)</p>
+<p><b>9:30 AM</b> – சிந்தனை செய் மனமே (8–12 வயதுக்குட்பட்டோர்)</p>
+<p><b>9:45 AM</b> – முயலாமை (18 வயதுக்கு மேற்பட்ட ஆண்கள்)</p>
+<p><b>10:00 AM</b> – பறக்கும் கம்பளம் (11–15 வயதுக்குட்பட்ட ஆண்கள்)</p>
+<p><b>10:15 AM</b> – தூக்குடா கைப்புள்ள (18 வயதுக்கு மேற்பட்டோர்)</p>
+<p><b>10:30 AM</b> – அதிர்ஷ்டம் உன் கையில் (5–10 வயதுக்குட்பட்டோர்)</p>
+<p><b>10:45 AM</b> – வலையில் விழுந்த பந்து (3–7 வயதுக்குட்பட்டோர்)</p>
+<p><b>11:00 AM</b> – குச்சி புடி ஆட்டம் (18 வயதுக்கு மேற்பட்டோர்)</p>
+<p><b>11:30 AM</b> – செவல தாவுடா தாவு (40 வயதுக்கு மேற்பட்டோர்)</p>
+<p><b>12:00 PM</b> – மூச்ச புடி கப்ப முடி (18 வயதுக்கு மேற்பட்ட பெண்கள்)</p>
+<p><b>12:30 PM</b> – Backpack (18 வயதுக்கு மேற்பட்ட ஆண்கள்)</p>
+<p><b>1:00 PM</b> – மதிய உணவு இடைவேளை</p>
+<p><b>2:00 PM</b> – கபாடி (18 வயதுக்குட்பட்டோர்)</p>
+<p><b>2:45 PM</b> – கபாடி (இளையோர்)</p>
+<p><b>3:30 PM</b> – கபாடி (மூத்தோர்)</p>
+<p><b>4:15 PM</b> – எண்ணோடும் இசையோடும் (18 வயதுக்கு மேற்பட்ட பெண்கள்)</p>
+<p><b>4:45 PM</b> – எண்ணோடும் இசையோடும் (18 வயதுக்கு மேற்பட்ட ஆண்கள்)</p>
+<p><b>6:00 PM</b> – கும்மி பாட்டு</p>
+<p><b>6:30 PM</b> – இறைவழிபாடு</p>
+<p><b>7:30 PM</b> – ஆடுவோரெல்லாம் ஆடலாம்</p>
+<p><b>9:00 PM</b> – 10 மற்றும் 12ஆம் வகுப்பில் அதிக மதிப்பெண் பெற்றோரை கௌரவித்தல்</p>
+<p><b>9:15 PM</b> – பரிசளிப்பு விழா</p>
+<p><b>10:00 PM</b> – நன்றியுடன் விழா நிறைவு</p>
+</section>
+<section class="slide">
+<h1>தட்டி தட்டி சேர்த்தேன்</h1>
+<h2>13–17 வயதுக்குட்பட்ட பெண்கள்</h2>
+<p>ஜனவரி 16 · 9:10 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>தட்டி தட்டி சேர்த்தேன்</h1>
+<h2>13–17 வயதுக்குட்பட்ட ஆண்கள்</h2>
+<p>ஜனவரி 16 · 9:20 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>சிந்தனை செய் மனமே</h1>
+<h2>8–12 வயதுக்குட்பட்டோர்</h2>
+<p>ஜனவரி 16 · 9:30 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>முயலாமை</h1>
+<h2>18 வயதுக்கு மேற்பட்ட ஆண்கள்</h2>
+<p>ஜனவரி 16 · 9:45 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>பறக்கும் கம்பளம்</h1>
+<h2>11–15 வயதுக்குட்பட்ட ஆண்கள்</h2>
+<p>ஜனவரி 16 · 10:00 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>தூக்குடா கைப்புள்ள</h1>
+<h2>18 வயதுக்கு மேற்பட்டோர்</h2>
+<p>ஜனவரி 16 · 10:15 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>அதிர்ஷ்டம் உன் கையில்</h1>
+<h2>5–10 வயதுக்குட்பட்டோர்</h2>
+<p>ஜனவரி 16 · 10:30 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>வலையில் விழுந்த பந்து</h1>
+<h2>3–7 வயதுக்குட்பட்டோர்</h2>
+<p>ஜனவரி 16 · 10:45 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>குச்சி புடி ஆட்டம்</h1>
+<h2>18 வயதுக்கு மேற்பட்டோர்</h2>
+<p>ஜனவரி 16 · 11:00 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>செவல தாவுடா தாவு</h1>
+<h2>40 வயதுக்கு மேற்பட்டோர்</h2>
+<p>ஜனவரி 16 · 11:30 AM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>மூச்ச புடி கப்ப முடி</h1>
+<h2>18 வயதுக்கு மேற்பட்ட பெண்கள்</h2>
+<p>ஜனவரி 16 · 12:00 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>Backpack</h1>
+<h2>18 வயதுக்கு மேற்பட்ட ஆண்கள்</h2>
+<p>ஜனவரி 16 · 12:30 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>கபாடி</h1>
+<h2>18 வயதுக்குட்பட்டோர்</h2>
+<p>ஜனவரி 16 · 2:00 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>கபாடி</h1>
+<h2>இளையோர்</h2>
+<p>ஜனவரி 16 · 2:45 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>கபாடி</h1>
+<h2>மூத்தோர்</h2>
+<p>ஜனவரி 16 · 3:30 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>எண்ணோடும் இசையோடும்</h1>
+<h2>18 வயதுக்கு மேற்பட்ட பெண்கள்</h2>
+<p>ஜனவரி 16 · 4:15 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
+<section class="slide">
+<h1>எண்ணோடும் இசையோடும்</h1>
+<h2>18 வயதுக்கு மேற்பட்ட ஆண்கள்</h2>
+<p>ஜனவரி 16 · 4:45 PM</p>
+<h3>போட்டி விதிமுறைகள்</h3>
+<p>விரைவில்...</p>
+<h3>🏆 போட்டி முடிவுகள்</h3>
+<p>முதல் 🥇 | இரண்டாம் 🥈 | மூன்றாம் 🥉</p>
+<p>வெற்றியாளர் புகைப்படங்கள் விரைவில்...</p>
+</section>
 </div>
-
-<div class="counter" id="counter">1 / 6</div>
-
-<div class="nav">
-    <button onclick="previousSlide()">❮</button>
-    <div class="dots" id="dots"></div>
-    <button onclick="nextSlide()">❯</button>
-</div>
-
+<div class="counter" id="counter">1 / 46</div>
+<div class="nav"><button onclick="previousSlide()">❮</button><div class="dots" id="dots"></div><button onclick="nextSlide()">❯</button></div>
 <script>
-const slides = document.querySelectorAll(".slide");
-const dotsBox = document.getElementById("dots");
-const counter = document.getElementById("counter");
-
-let current = 0;
-let startX = 0;
-let endX = 0;
-
-slides.forEach((slide, index) => {
-    const dot = document.createElement("span");
-    dot.className = "dot" + (index === 0 ? " active" : "");
-    dot.onclick = () => showSlide(index);
-    dotsBox.appendChild(dot);
-});
-
-function showSlide(index) {
-    if (index < 0 || index >= slides.length) return;
-
-    slides[current].classList.remove("active");
-    dotsBox.children[current].classList.remove("active");
-
-    current = index;
-
-    slides[current].classList.add("active");
-    dotsBox.children[current].classList.add("active");
-    counter.textContent = (current + 1) + " / " + slides.length;
-}
-
-function nextSlide() {
-    if (current < slides.length - 1) showSlide(current + 1);
-}
-
-function previousSlide() {
-    if (current > 0) showSlide(current - 1);
-}
-
-const presentation = document.getElementById("presentation");
-
-presentation.addEventListener("touchstart", e => {
-    startX = e.changedTouches[0].screenX;
-}, {passive: true});
-
-presentation.addEventListener("touchend", e => {
-    endX = e.changedTouches[0].screenX;
-    const distance = endX - startX;
-
-    if (Math.abs(distance) > 60) {
-        if (distance < 0) nextSlide();
-        else previousSlide();
-    }
-}, {passive: true});
-
-document.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight") nextSlide();
-    if (e.key === "ArrowLeft") previousSlide();
-});
+const slides=document.querySelectorAll(".slide"),dotsBox=document.getElementById("dots"),counter=document.getElementById("counter");
+let current=0,startX=0;
+slides.forEach((s,i)=>{const d=document.createElement("span");d.className="dot"+(i===0?" active":"");d.onclick=()=>showSlide(i);dotsBox.appendChild(d);});
+function showSlide(i){if(i<0||i>=slides.length)return;slides[current].classList.remove("active");dotsBox.children[current].classList.remove("active");current=i;slides[i].classList.add("active");dotsBox.children[i].classList.add("active");counter.textContent=(i+1)+" / "+slides.length;}
+function nextSlide(){showSlide(current+1);}
+function previousSlide(){showSlide(current-1);}
+const p=document.getElementById("presentation");
+p.addEventListener("touchstart",e=>{startX=e.changedTouches[0].screenX;},{passive:true});
+p.addEventListener("touchend",e=>{const d=e.changedTouches[0].screenX-startX;if(Math.abs(d)>60){d<0?nextSlide():previousSlide();}},{passive:true});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")nextSlide();if(e.key==="ArrowLeft")previousSlide();});
+showSlide(0);
 </script>
-
+<script type="module" src="results.js"></script>
 </body>
 </html>
