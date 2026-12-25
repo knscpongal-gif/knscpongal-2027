@@ -73,3 +73,18 @@ for (const s of document.querySelectorAll(".slide")) {
 
 // போன்லயும் Desktop site மாதிரி நீட்டாக (சற்று சிறிதாக) தெரிய
 document.querySelector('meta[name="viewport"]')?.setAttribute("content", "width=700");
+
+// தண்ணி லாரி: கிஃப் & விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("தண்ணி லாரி")) continue;
+  const head = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("விதிமுறைகள்"));
+  if (!head) continue;
+  head.nextElementSibling.innerHTML = "1. குனிந்த நிலையில், முதுகில் தண்ணீர் டம்ளருடன் தொடக்கக் கோட்டில் ஆரம்பிக்க வேண்டும்.<br>2. தண்ணீர் சிந்தக் கூடாது.<br>3. டம்ளரைக் கையால் பிடிக்கக் கூடாது.<br>4. முடிவுக் கோடு வரை சென்று, U-turn அடித்து, மீண்டும் தொடக்கக் கோட்டுக்கே வர வேண்டும்.";
+  const img = document.createElement("img");
+  img.src = "thanni-lorry.gif";
+  img.alt = "தண்ணி லாரி போட்டி";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  head.before(img);
+}
