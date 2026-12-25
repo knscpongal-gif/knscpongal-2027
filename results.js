@@ -1,7 +1,7 @@
 import {db, events, PLACES} from "./config.js";
 import {doc, onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const style = document.createElement("style");
-style.textContent = ".slide:not(.cover){justify-content:safe center;padding-bottom:80px}.slide>*{flex-shrink:0}.win{text-align:center}.win img{width:140px;height:140px;object-fit:cover;border-radius:50%;border:3px solid #ffd36a;margin:auto}";
+style.textContent = ".slide:not(.cover){justify-content:safe center;padding-bottom:80px}.slide>*{flex-shrink:0}.win{text-align:center}.win img{width:min(280px,75vw);height:auto;aspect-ratio:1;max-height:none!important;object-fit:cover;border-radius:50%;border:3px solid #ffd36a;margin:auto;max-width:none!important}";
 document.head.append(style);
 for (const ev of events(document)) {
   const box = document.createElement("div");
