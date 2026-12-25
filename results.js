@@ -171,7 +171,7 @@ body:has(.cover.active) .cd{display:block}
 @keyframes boil{to{transform:translate(var(--x),-190px) scale(.3);opacity:0}}
 .spark{position:fixed;width:9px;height:9px;border-radius:50%;z-index:4;pointer-events:none;animation:burst 1.3s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
-.wallbtn{position:fixed;z-index:12;top:96px;left:30px;background:#7a1030;color:#ffe27a;border:2px solid #ffd12e;border-radius:30px;padding:8px 16px;font-size:18px;font-weight:bold}
+.wallbtn{position:fixed;z-index:12;top:52px;left:180px;background:#7a1030;color:#ffe27a;border:2px solid #ffd12e;border-radius:30px;padding:8px 16px;font-size:18px;font-weight:bold}
 .wall .win{display:inline-block;width:47%;margin:1%;vertical-align:top;color:#fff}
 .wall .win img{width:100%;height:auto;border-radius:12px;border:3px solid #ffd12e}
 .wall h3{color:#ffe27a;text-align:center}`, document.head, "style");
