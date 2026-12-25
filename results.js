@@ -143,3 +143,66 @@ body:has(.cover.active) .cd{display:block}
     }).observe(s, {attributes: true, attributeFilter: ["class"]});
   }
 }
+
+// பானை intro, பட்டாசு, வெற்றியாளர் சுவர்
+{
+  const add = (cls, text, parent = document.body, tag = "div") => {
+    const e = document.createElement(tag);
+    e.className = cls; e.textContent = text; parent.append(e); return e;
+  };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  add("", `
+.intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#ffb52e,#8e1b3a 75%);transition:opacity .6s}
+.intro .pot{width:60vw;max-width:380px;aspect-ratio:10/11;background:${pot} center/contain no-repeat;animation:shake .3s ease-in-out infinite alternate}
+.intro h1{color:#fff3b0;font-size:54px;text-align:center;text-shadow:0 4px 8px #000a;animation:pop .8s 1s both}
+.intro i{position:absolute;width:26px;height:26px;border-radius:50%;background:#fff8e1;top:44%;animation:boil 1.2s ease-out infinite}
+@keyframes shake{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.2)}to{transform:scale(1)}}
+@keyframes boil{to{transform:translate(var(--x),-190px) scale(.3);opacity:0}}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;z-index:4;pointer-events:none;animation:burst 1.3s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.wallbtn{position:fixed;z-index:12;top:96px;left:30px;background:#7a1030;color:#ffe27a;border:2px solid #ffd12e;border-radius:30px;padding:8px 16px;font-size:18px;font-weight:bold}
+.wall .win{display:inline-block;width:47%;margin:1%;vertical-align:top;color:#fff}
+.wall .win img{width:100%;height:auto;border-radius:12px;border:3px solid #ffd12e}
+.wall h3{color:#ffe27a;text-align:center}`, document.head, "style");
+
+  if (!calm) {
+    const intro = add("intro", "");
+    add("pot", "", intro);
+    for (let i = 0; i < 24; i++) {
+      const b = add("", "", intro, "i");
+      b.style.cssText = `left:${42 + Math.random() * 14}%;--x:${Math.random() * 240 - 120}px;animation-delay:${Math.random() * 1.2}s`;
+    }
+    add("", "பொங்கலோ பொங்கல்!", intro, "h1");
+    const close = () => { intro.style.opacity = 0; setTimeout(() => intro.remove(), 600); };
+    intro.onclick = close;
+    setTimeout(close, 3200);
+
+    setInterval(() => {
+      if (document.hidden || !document.querySelector(".cover.active")) return;
+      const x = 10 + Math.random() * 80, y = 8 + Math.random() * 45, hue = Math.random() * 360;
+      for (let i = 0; i < 36; i++) {
+        const p = add("spark", "", document.body, "i"), a = i / 36 * 2 * Math.PI, r = i % 2 ? 150 : 90;
+        p.style.cssText = `left:${x}vw;top:${y}vh;background:hsl(${hue} 100% 65%);box-shadow:0 0 10px hsl(${hue} 100% 60%);--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px`;
+        setTimeout(() => p.remove(), 1400);
+      }
+    }, 900);
+  }
+
+  const wall = add("menu wall", "");
+  wall.hidden = true;
+  add("wallbtn", "🏆 வெற்றியாளர்கள்", document.body, "button").onclick = () => {
+    wall.replaceChildren();
+    add("", "✕ மூடு", wall, "button").onclick = () => wall.hidden = true;
+    let found = false;
+    for (const s of document.querySelectorAll(".slide")) {
+      const wins = s.querySelectorAll(".win");
+      if (!wins.length) continue;
+      found = true;
+      add("", [s.querySelector("h1"), s.querySelector("h2")].map(e => e?.textContent.trim()).filter(Boolean).join(" - "), wall, "h3");
+      wins.forEach(w => wall.append(w.cloneNode(true)));
+    }
+    if (!found) add("", "வெற்றியாளர்கள் விரைவில்...", wall, "h3");
+    wall.hidden = false;
+  };
+}
