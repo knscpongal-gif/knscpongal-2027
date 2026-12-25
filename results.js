@@ -55,3 +55,18 @@ for (const s of document.querySelectorAll(".slide")) {
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
   head.before(img);
 }
+
+// மாரத்தான்: கிஃப், விதிமுறைகள், வழித்தடம்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("மாரத்தான்")) continue;
+  const head = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("விதிமுறைகள்"));
+  if (!head) continue;
+  head.nextElementSibling.innerHTML = "1. விசில் அடித்ததும் ஓடத் தொடங்க வேண்டும்.<br>2. பைக் போன்ற வாகனங்களில் ஏறி வந்து ஏமாற்றக் கூடாது.<br>3. கூரனூர் விநாயகர் கோவிலில் தொடங்கி, அங்கேயே முடிக்க வேண்டும்.<br><br><b>வழித்தடம்:</b><br>கூரனூர் விநாயகர் கோவில் → கூரனூர் நால்ரோடு → தேவணாபுரம் KVK → சுள்ளிபாளையம் → கூரனூர் விநாயகர் கோவில்";
+  const img = document.createElement("img");
+  img.src = "marathon.gif";
+  img.alt = "5 கி.மீ மாரத்தான்";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  head.before(img);
+}
