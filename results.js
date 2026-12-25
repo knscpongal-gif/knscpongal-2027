@@ -4,7 +4,7 @@ const style = document.createElement("style");
 style.textContent = ".slide:not(.cover){justify-content:safe center;padding-bottom:80px}.slide>*{flex-shrink:0}.win{text-align:center}.win img{width:min(340px,80vw);height:auto;max-height:none!important;border-radius:12px;border:3px solid #ffd36a;margin:auto;max-width:none!important}";
 document.head.append(style);
 for (const ev of events(document)) {
-  const box = document.createElement("div");
+  const box = document.createElement("div"); box.className = "podium";
   ev.head.parentNode.append(box);
   onSnapshot(doc(db, "results", ev.id), snap => {
     const d = snap.data();
@@ -14,7 +14,7 @@ for (const ev of events(document)) {
       const w = d["p" + i];
       if (!w) return [];
       const el = document.createElement("div"), p = document.createElement("p");
-      el.className = "win";
+      el.className = "win p" + i;
       if (w.photo) { const m = new Image(); m.src = w.photo; el.append(m); }
       p.textContent = label + " இடம்: " + w.name;
       el.append(p);
@@ -87,4 +87,59 @@ for (const s of document.querySelectorAll(".slide")) {
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
   head.before(img);
+}
+
+// மேடை, countdown, போட்டி மெனு, வண்ணத்தாள்
+{
+  const add = (tag, cls, text, parent = document.body) => {
+    const e = document.createElement(tag);
+    e.className = cls; e.textContent = text; parent.append(e); return e;
+  };
+  add("style", "", `
+.podium{width:100%;max-width:620px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px}
+.podium .p0{width:100%}.podium .p0 img{border:6px solid #ffd12e;box-shadow:0 0 28px #ffd12e}
+.podium .p1,.podium .p2{width:47%}.podium .p1 img,.podium .p2 img{width:100%}
+.podium .p1 img{border:4px solid #e3e6ea}.podium .p2 img{border:4px solid #e09350}
+.dots{display:none}
+.cd,.menubtn{position:fixed;z-index:12;background:#7a1030;color:#ffe27a;border:2px solid #ffd12e;border-radius:30px;font-weight:bold}
+.cd{display:none;left:50%;transform:translateX(-50%);bottom:80px;padding:12px 22px;font-size:22px;white-space:nowrap}
+body:has(.cover.active) .cd{display:block}
+.menubtn{top:52px;left:30px;padding:8px 16px;font-size:18px}
+.menu{position:fixed;inset:0;z-index:30;background:#3b0b1c;overflow-y:auto;padding:16px}
+.menu[hidden]{display:none}
+.menu button{display:block;width:100%;margin:8px 0;padding:14px;text-align:left;font-size:20px;border-radius:12px;border:1px solid #ffd12e;background:#5c1530;color:#fff}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:20;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}`, document.head);
+
+  const days = Math.ceil((new Date("2027-01-15T00:00:00+05:30") - Date.now()) / 86400000);
+  const today = new Date().toLocaleDateString("en-CA", {timeZone: "Asia/Kolkata"});
+  if (days > 0) add("div", "cd", `🌾 பொங்கல் விழாவுக்கு இன்னும் ${days} நாள்`);
+  else if (today === "2027-01-15" || today === "2027-01-16") add("div", "cd", "🎉 இன்று பொங்கல் விழா!");
+
+  const slides = [...document.querySelectorAll(".slide")];
+  const menu = add("div", "menu", "");
+  menu.hidden = true;
+  add("button", "", "✕ மூடு", menu).onclick = () => menu.hidden = true;
+  slides.forEach((s, i) => {
+    const name = [s.querySelector("h1"), s.querySelector("h2")].map(e => e?.textContent.trim()).filter(Boolean).join(" - ") || "முகப்பு";
+    add("button", "", name, menu).onclick = () => { menu.hidden = true; window.showSlide(i); };
+  });
+  add("button", "menubtn", "☰ போட்டிகள்").onclick = () => menu.hidden = false;
+
+  const party = () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let i = 0; i < 70; i++) {
+      const c = add("i", "confetti", "");
+      c.style.cssText = `left:${Math.random() * 100}vw;background:hsl(${Math.random() * 360} 90% 55%);animation-delay:${Math.random()}s`;
+      setTimeout(() => c.remove(), 4200);
+    }
+  };
+  for (const s of slides) {
+    let was = false;
+    new MutationObserver(() => {
+      const on = s.classList.contains("active");
+      if (on && !was && s.querySelector(".win")) party();
+      was = on;
+    }).observe(s, {attributes: true, attributeFilter: ["class"]});
+  }
 }
