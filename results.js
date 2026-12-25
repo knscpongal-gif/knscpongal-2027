@@ -40,3 +40,18 @@ body:has(.cover.active)::before,body:has(.cover.active)::after,body:has(.cover.a
 .slide p{text-shadow:0 1px 3px #0008}
 .counter{top:52px;right:28px}`;
 document.head.append(theme);
+
+// 100 மீட்டர் (8–12): கிஃப்பும் விதிமுறைகளும்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1"), h2 = s.querySelector("h2");
+  if (!h1 || !h2 || !h1.textContent.includes("100 மீட்டர்")) continue;
+  const head = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("விதிமுறைகள்"));
+  if (!head) continue;
+  head.nextElementSibling.innerHTML = "1. தொடக்கக் கோட்டில் தயாராக நிற்க வேண்டும்.<br>2. விசில் அடித்ததும் ஓடத் தொடங்க வேண்டும்.<br>3. முடிவுக் கோட்டை முதலில் கடப்பவர் முதல் பரிசு.<br>4. நடுவர் தீர்ப்பே இறுதியானது.";
+  const img = document.createElement("img");
+  img.src = h2.textContent.includes("பெண்கள்") ? "100m-girls.gif" : "100m-boys.gif";
+  img.alt = h1.textContent + " " + h2.textContent;
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  head.before(img);
+}
