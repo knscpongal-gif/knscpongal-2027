@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ta"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>அட்மின்</title>
+<style>body{font-family:sans-serif;background:#183c22;color:#fff;max-width:420px;margin:auto;padding:16px}input,select,button{display:block;width:100%;box-sizing:border-box;font-size:17px;padding:12px;margin:8px 0;border-radius:8px}button{background:#ffd36a;color:#222;border:0}</style></head><body>
+<div id="login"><h2>அட்மின் நுழைவு</h2><input id="mail" type="email" placeholder="ஜிமெயில்"><input id="pass" type="password" placeholder="பாஸ்வேர்டு"><button id="go">நுழை</button></div>
+<div id="form" hidden><h2>வெற்றியாளர் சேர்</h2><select id="ev"></select><select id="place"></select><input id="name" placeholder="பெயர்"><input id="photo" type="file" accept="image/*"><button id="save">சேமி</button></div>
+<p id="msg"></p>
+<script type="module">
+import {app, db, events, PLACES} from "./config.js";
+import {getAuth, signInWithEmailAndPassword, onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {doc, setDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const $ = id => document.getElementById(id), auth = getAuth(app), say = t => $("msg").textContent = t;
+const page = new DOMParser().parseFromString(await (await fetch("index.html", {cache: "no-store"})).text(), "text/html");
+for (const e of events(page)) $("ev").add(new Option(e.name, e.id));
+PLACES.forEach((p, i) => $("place").add(new Option(p + " இடம்", i)));
+$("go").onclick = () => signInWithEmailAndPassword(auth, $("mail").value.trim(), $("pass").value).catch(() => say("நுழைய முடியவில்லை. ஜிமெயில், பாஸ்வேர்டை சரிபார்க்கவும்."));
+onAuthStateChanged(auth, u => { $("login").hidden = !!u; $("form").hidden = !u; say(""); });
+async function shrink(file) {
+  const img = await createImageBitmap(file), k = Math.min(1, 500 / Math.max(img.width, img.height));
+  const c = document.createElement("canvas");
+  c.width = img.width * k; c.height = img.height * k;
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.75);
+}
+$("save").onclick = async () => {
+  const name = $("name").value.trim(), file = $("photo").files[0];
+  if (!name || !file) return say("பெயரும் போட்டோவும் தேவை.");
+  $("save").disabled = true; say("சேமிக்கிறது...");
+  try {
+    await setDoc(doc(db, "results", $("ev").value), {["p" + $("place").value]: {name, photo: await shrink(file)}}, {merge: true});
+    say("சேமிக்கப்பட்டது ✅"); $("name").value = ""; $("photo").value = "";
+  } catch (e) { say("சேமிக்க முடியவில்லை: " + e.message); }
+  $("save").disabled = false;
+};
+</script></body></html>
