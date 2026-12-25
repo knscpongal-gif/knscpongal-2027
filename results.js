@@ -1,13 +1,13 @@
 import {db, events, PLACES} from "./config.js";
-import {doc, onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {doc, onSnapshot, collection, getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const style = document.createElement("style");
 style.textContent = ".slide:not(.cover){justify-content:safe center;padding-bottom:80px}.slide>*{flex-shrink:0}.win{text-align:center}.win img{width:min(340px,80vw);height:auto;max-height:none!important;border-radius:12px;border:3px solid #ffd36a;margin:auto;max-width:none!important}";
 document.head.append(style);
+const loaders = [];
 for (const ev of events(document)) {
   const box = document.createElement("div"); box.className = "podium";
   ev.head.parentNode.append(box);
-  onSnapshot(doc(db, "results", ev.id), snap => {
-    const d = snap.data();
+  const render = d => {
     if (!d) return;
     while (ev.head.nextSibling !== box) ev.head.nextSibling.remove();
     box.replaceChildren(...PLACES.flatMap((label, i) => {
@@ -20,7 +20,17 @@ for (const ev of events(document)) {
       el.append(p);
       return [el];
     }));
-  });
+  };
+  const slide = ev.head.closest(".slide");
+  let live = false;
+  const watch = () => {
+    if (live || !slide.classList.contains("active")) return;
+    live = true;
+    onSnapshot(doc(db, "results", ev.id), snap => render(snap.data()));
+  };
+  new MutationObserver(watch).observe(slide, {attributes: true, attributeFilter: ["class"]});
+  watch();
+  loaders.push({id: ev.id, render});
 }
 
 // பொங்கல் பின்னணி: பானை, கரும்பு, மாவிலைத் தோரணம்
@@ -139,8 +149,8 @@ body:has(.cover.active) .cd{display:block}
     new MutationObserver(() => {
       const on = s.classList.contains("active");
       if (on && !was && s.querySelector(".win")) party();
-      was = on;
-    }).observe(s, {attributes: true, attributeFilter: ["class"]});
+      was = on && !!s.querySelector(".win");
+    }).observe(s, {attributes: true, attributeFilter: ["class"], childList: true, subtree: true});
   }
 }
 
@@ -191,7 +201,12 @@ body:has(.cover.active) .cd{display:block}
 
   const wall = add("menu wall", "");
   wall.hidden = true;
-  add("wallbtn", "🏆 வெற்றியாளர்கள்", document.body, "button").onclick = () => {
+  add("wallbtn", "🏆 வெற்றியாளர்கள்", document.body, "button").onclick = async () => {
+    try {
+      const all = await getDocs(collection(db, "results"));
+      const data = new Map(all.docs.map(d => [d.id, d.data()]));
+      loaders.forEach(l => l.render(data.get(l.id)));
+    } catch (e) { console.error(e); }
     wall.replaceChildren();
     add("", "✕ மூடு", wall, "button").onclick = () => wall.hidden = true;
     let found = false;
