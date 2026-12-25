@@ -532,5 +532,21 @@ document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")nextSlide();if(e
 showSlide(0);
 </script>
 <script type="module" src="results.js?v=10"></script>
+  <script>
+const btn = [...document.querySelectorAll('button, a, div')]
+  .find(el => el.textContent.trim().endsWith('வெற்றியாளர்கள்')
+           && el.textContent.trim().length < 25);
+
+if (btn) {
+  const s = (k, v) => btn.style.setProperty(k, v, 'important');
+  s('position', 'fixed');
+  s('top', 'auto');
+  s('left', 'auto');
+  s('right', '10px');
+  s('bottom', '80px');
+  s('transform', 'none');
+  s('z-index', '1000');
+}
+  </script>
 </body>
 </html>
