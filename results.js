@@ -70,3 +70,6 @@ for (const s of document.querySelectorAll(".slide")) {
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
   head.before(img);
 }
+
+// போன்லயும் Desktop site மாதிரி நீட்டாக (சற்று சிறிதாக) தெரிய
+document.querySelector('meta[name="viewport"]')?.setAttribute("content", "width=700");
