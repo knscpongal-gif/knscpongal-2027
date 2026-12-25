@@ -22,3 +22,21 @@ for (const ev of events(document)) {
     }));
   });
 }
+
+// பொங்கல் பின்னணி: பானை, கரும்பு, மாவிலைத் தோரணம்
+const art = (w, h, body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'>${body}</svg>`)}")`;
+const toran = art(60, 46, "<path d='M0 4H60' stroke='#8a5a12' stroke-width='3'/><path d='M15 4Q28 24 15 44Q2 24 15 4Z' fill='#3f9b2f'/><path d='M45 4Q56 20 45 34Q34 20 45 4Z' fill='#6cbf3a'/><circle cx='30' cy='9' r='7' fill='#ffb000'/><circle cx='0' cy='9' r='6' fill='#ff6a00'/><circle cx='60' cy='9' r='6' fill='#ff6a00'/>");
+const cane = art(26, 90, "<rect x='7' width='12' height='90' fill='#5b2a6e'/><rect x='9' width='3' height='90' fill='#8e4fa3'/><path d='M7 30h12M7 75h12' stroke='#e8d27a' stroke-width='4'/><path d='M19 30Q26 20 25 5Q17 16 19 30ZM7 75Q0 66 1 50Q9 62 7 75Z' fill='#4caf3a'/>");
+const pot = art(100, 110, "<path d='M35 30Q20 0 38 8Q40 20 45 28ZM65 30Q82 0 62 8Q60 20 55 28Z' fill='#4caf3a'/><path d='M28 36Q30 18 40 28Q50 10 60 28Q72 18 72 36Z' fill='#fff8e1'/><path d='M28 36H72L68 46Q94 58 88 80Q82 102 50 102Q18 102 12 80Q6 58 32 46Z' fill='#c4561f'/><rect x='25' y='34' width='50' height='8' rx='4' fill='#e8772e'/><path d='M15 68Q50 82 85 68' stroke='#fff' stroke-width='4' fill='none'/><path d='M16 78Q50 93 84 78' stroke='#ffd12e' stroke-width='5' fill='none'/><circle cx='50' cy='60' r='7' fill='#ffd12e'/><path d='M25 108L40 92M75 108L60 92' stroke='#7a3b10' stroke-width='6'/>");
+const theme = document.createElement("style");
+theme.textContent = `
+.slide:not(.cover){background:${toran} top left/60px 46px repeat-x, linear-gradient(170deg,#8e1b3a 0%,#b8430f 50%,#1f6b35 100%);padding-top:56px;padding-left:28px;padding-right:28px}
+.presentation::before,.presentation::after{content:"";position:absolute;top:46px;bottom:0;width:22px;background:${cane} repeat-y;background-size:22px;z-index:5;pointer-events:none}
+.presentation::before{left:0}.presentation::after{right:0;transform:scaleX(-1)}
+body::before,body::after{content:"";z-index:6;position:fixed;bottom:4px;width:min(15vw,90px);aspect-ratio:10/11;background:${pot} center/contain no-repeat;pointer-events:none}
+body::before{left:24px}body::after{right:24px}
+body:has(.cover.active)::before,body:has(.cover.active)::after,body:has(.cover.active) .presentation::before,body:has(.cover.active) .presentation::after{display:none}
+.slide h1,.slide h2,.slide h3{color:#ffe27a;text-shadow:0 2px 4px #0008}
+.slide p{text-shadow:0 1px 3px #0008}
+.counter{top:52px;right:28px}`;
+document.head.append(theme);
