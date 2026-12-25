@@ -221,3 +221,6 @@ body:has(.cover.active) .cd{display:block}
     wall.hidden = false;
   };
 }
+
+// intro வந்ததும் ஆரம்பத் திரையை எடு
+document.getElementById("splash")?.remove();
