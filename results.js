@@ -236,3 +236,41 @@ document.getElementById("splash")?.remove();
 Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js"), import("./config.js")])
   .then(([a, c]) => a.getAnalytics(c.app))
   .catch(() => {});
+
+// சீரான தோற்றம்: எழுத்துரு, தேதி·நேரப் பட்டை, விதிமுறைப் பெட்டி, தமிழ் நடை
+{
+  const font = document.createElement("link");
+  font.rel = "stylesheet";
+  font.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;800&display=swap";
+  const css = document.createElement("style");
+  css.textContent = `
+body,button,input,select{font-family:"Noto Sans Tamil",Arial,sans-serif}
+.slide .when{background:#0005;border:1px solid #ffd12e;border-radius:30px;padding:6px 20px;margin:6px 0;font-weight:600}
+.slide .rules{width:100%;max-width:600px;text-align:left;background:#0004;border-left:5px solid #ffd12e;border-radius:12px;padding:14px 18px;line-height:1.9}`;
+  document.head.append(font, css);
+
+  const tamilTime = text => text.replace(/(\d{1,2}):(\d\d)\s*(AM|PM)/g, (_, h, m, ap) => {
+    const t = (+h % 12) + (ap === "PM" ? 12 : 0);
+    const part = t < 12 ? "காலை" : t < 15 ? "மதியம்" : t < 19 ? "மாலை" : "இரவு";
+    return `${part} ${h}:${m}`;
+  });
+
+  for (const s of document.querySelectorAll(".slide")) {
+    s.querySelectorAll("p > b").forEach(b => b.textContent = tamilTime(b.textContent));
+    const when = [...s.querySelectorAll(":scope > p")].find(p => !p.querySelector("b") && /\d:\d\d/.test(p.textContent) && p.textContent.trim().length < 40);
+    if (when) {
+      let time = tamilTime(when.textContent.trim()).replace(/ஜனவரி \d+\s*·\s*/, "").replace(/\s*மணி$/, "");
+      const day = when.textContent.includes("ஜனவரி 16") ? 16 : 15;
+      when.textContent = `ஜனவரி ${day} · ${time}`;
+      when.className = "when";
+    }
+    const head = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("விதிமுறைகள்"));
+    const body = head?.nextElementSibling;
+    if (!body) continue;
+    if (body.textContent.trim().startsWith("விரைவில்")) { head.remove(); body.remove(); continue; }
+    body.innerHTML = body.innerHTML
+      .replace(/Start Line-ல்/g, "தொடக்கக் கோட்டில்")
+      .replace(/Finish Line-ஐ/g, "முடிவுக் கோட்டை");
+    body.className = "rules";
+  }
+}
