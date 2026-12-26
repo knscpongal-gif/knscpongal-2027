@@ -220,3 +220,14 @@ body:has(.cover.active) .cd{display:block}
 
 // intro வந்ததும் ஆரம்பத் திரையை எடு
 document.getElementById("splash")?.remove();
+
+// அட்மின் on/off: வெற்றியாளர்கள் பொத்தான்
+{
+  const btn = document.querySelector(".wallbtn");
+  btn.style.display = "none";
+  onSnapshot(doc(db, "results", "_settings"), snap => {
+    const on = snap.data()?.wall !== false;
+    btn.style.display = on ? "" : "none";
+    if (!on) document.querySelector(".wall").hidden = true;
+  });
+}
