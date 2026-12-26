@@ -231,3 +231,8 @@ document.getElementById("splash")?.remove();
     if (!on) document.querySelector(".wall").hidden = true;
   });
 }
+
+// பார்வையாளர் எண்ணிக்கை (Google Analytics); தடுக்கப்பட்டாலும் பக்கம் ஓடும்
+Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js"), import("./config.js")])
+  .then(([a, c]) => a.getAnalytics(c.app))
+  .catch(() => {});
