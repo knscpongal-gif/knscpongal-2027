@@ -274,3 +274,60 @@ body,button,input,select{font-family:"Noto Sans Tamil",Arial,sans-serif}
     body.className = "rules";
   }
 }
+
+// 📸 பழைய நினைவுகள் (Google Drive)
+{
+  const FOLDER = "1NsNZxqk15P-Sa9tXpv0AmyPwUxHXF2sI";
+  const KEY = ""; // Drive API key கிடைத்ததும் இங்கே ஒட்டுங்கள்
+  const add = (tag, cls, text, parent) => {
+    const e = document.createElement(tag);
+    e.className = cls; e.textContent = text; parent.append(e); return e;
+  };
+  add("style", "", `
+.gal .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gal .grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.gal iframe{width:100%;height:80vh;border:0;border-radius:12px;background:#fff}
+.view{position:fixed;inset:0;z-index:40;background:#000;display:flex;align-items:center;justify-content:center}
+.view[hidden]{display:none}.view img{max-width:100%;max-height:100%}
+.view button{position:absolute;background:#0009;color:#fff;border:1px solid #ffd12e;border-radius:30px;padding:12px 20px;font-size:22px}`, document.head);
+
+  const gal = add("div", "menu gal", "", document.body); gal.hidden = true;
+  const view = add("div", "view", "", document.body); view.hidden = true;
+  const big = add("img", "", "", view); big.alt = "பழைய பொங்கல் நினைவு";
+  let files = [], at = 0, x0 = 0;
+  const show = i => { at = (i + files.length) % files.length; big.src = `https://drive.google.com/thumbnail?id=${files[at].id}&sz=w1600`; view.hidden = false; };
+  const button = (text, style, run) => { const b = add("button", "", text, view); b.style.cssText = style; b.onclick = run; };
+  button("✕", "top:16px;right:16px", () => view.hidden = true);
+  button("❮", "left:10px;bottom:30px", () => show(at - 1));
+  button("❯", "right:10px;bottom:30px", () => show(at + 1));
+  view.addEventListener("touchstart", e => x0 = e.changedTouches[0].screenX, {passive: true});
+  view.addEventListener("touchend", e => { const d = e.changedTouches[0].screenX - x0; if (Math.abs(d) > 60) show(at + (d < 0 ? 1 : -1)); }, {passive: true});
+
+  const open = async () => {
+    gal.hidden = false;
+    gal.replaceChildren();
+    add("button", "", "✕ மூடு", gal).onclick = () => gal.hidden = true;
+    const embed = () => { add("iframe", "", "", gal).src = `https://drive.google.com/embeddedfolderview?id=${FOLDER}#grid`; };
+    if (!KEY) return embed();
+    const status = add("p", "", "ஏற்றுகிறது...", gal);
+    try {
+      const q = encodeURIComponent(`'${FOLDER}' in parents and mimeType contains 'image/' and trashed=false`);
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&key=${KEY}&pageSize=300&orderBy=name&fields=files(id)`);
+      if (!res.ok) throw new Error(res.status);
+      files = (await res.json()).files;
+      status.textContent = files.length ? "" : "படங்கள் விரைவில்...";
+      const grid = add("div", "grid", "", gal);
+      files.forEach((f, i) => {
+        const img = add("img", "", "", grid);
+        img.loading = "lazy"; img.alt = "நினைவுப் படம் " + (i + 1);
+        img.src = `https://drive.google.com/thumbnail?id=${f.id}&sz=w400`;
+        img.onclick = () => show(i);
+      });
+    } catch { status.remove(); embed(); }
+  };
+
+  const menu = document.querySelector(".menu");
+  const entry = add("button", "", "📸 பழைய நினைவுகள்", menu);
+  menu.children[0].after(entry);
+  entry.onclick = () => { menu.hidden = true; open(); };
+}
