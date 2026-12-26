@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ta"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>அட்மின்</title>
-<style>body{font-family:sans-serif;background:#183c22;color:#fff;max-width:420px;margin:auto;padding:16px}input,select,button{display:block;width:100%;box-sizing:border-box;font-size:17px;padding:12px;margin:8px 0;border-radius:8px}button{background:#ffd36a;color:#222;border:0}</style></head><body>
+<style>body{font-family:sans-serif;background:#183c22;color:#fff;max-width:420px;margin:auto;padding:16px}input,select,button{display:block;width:100%;box-sizing:border-box;font-size:17px;padding:12px;margin:8px 0;border-radius:8px}button{background:#ffd36a;color:#222;border:0}#wall{position:fixed;top:8px;right:8px;width:auto;margin:0;padding:6px 10px;font-size:12px;border-radius:20px}body{padding-top:48px}#prev{width:100%;border-radius:8px}[hidden]{display:none!important}</style></head><body>
 <div id="login"><h2>அட்மின் நுழைவு</h2><input id="mail" type="email" placeholder="ஜிமெயில்"><input id="pass" type="password" placeholder="பாஸ்வேர்டு"><button id="go">நுழை</button></div>
-<div id="form" hidden><button id="wall">ஏற்றுகிறது...</button><h2>வெற்றியாளர் சேர்</h2><select id="ev"></select><div id="now" style="display:flex;gap:8px;text-align:center;font-size:14px"></div><select id="place"></select><input id="name" placeholder="பெயர்"><input id="photo" type="file" accept="image/*"><button id="save">சேமி</button></div>
+<div id="form" hidden><button id="wall">ஏற்றுகிறது...</button><h2>வெற்றியாளர் சேர்</h2><select id="ev"></select><div id="now" style="display:flex;gap:8px;text-align:center;font-size:14px"></div><select id="place"></select><input id="name" placeholder="பெயர்"><input id="photo" type="file" accept="image/*"><img id="prev" alt="" hidden><button id="turn" type="button" hidden>↻ போட்டோவை திருப்பு</button><button id="save">சேமி</button></div>
 <p id="msg"></p>
 <script type="module">
 import {app, db, events, PLACES} from "./config.js";
@@ -57,32 +57,45 @@ function showSaved() {
     }));
   }, () => $("now").textContent = "ஏற்ற முடியவில்லை");
 }
-$("ev").onchange = () => { $("name").value = ""; $("photo").value = ""; say(""); showSaved(); };
+$("ev").onchange = () => { $("name").value = ""; $("photo").value = ""; $("prev").hidden = $("turn").hidden = true; say(""); showSaved(); };
 showSaved();
 // "வெற்றியாளர்கள்" பொத்தான் on/off
 let wallOn = true;
 const settings = doc(db, "results", "_settings");
 onSnapshot(settings, snap => {
   wallOn = snap.data()?.wall !== false;
-  $("wall").textContent = "🏆 வெற்றியாளர்கள் பொத்தான்: " + (wallOn ? "ON ✅ (அணைக்க தொடுங்க)" : "OFF ⛔ (போட தொடுங்க)");
+  $("wall").textContent = wallOn ? "🏆 ON ✅" : "🏆 OFF ⛔";
 });
 $("wall").onclick = () => setDoc(settings, {wall: !wallOn}).catch(e => say("மாற்ற முடியவில்லை: " + e.message));
 $("go").onclick = () => signInWithEmailAndPassword(auth, $("mail").value.trim(), $("pass").value).catch(() => say("நுழைய முடியவில்லை. ஜிமெயில், பாஸ்வேர்டை சரிபார்க்கவும்."));
 onAuthStateChanged(auth, u => { $("login").hidden = !!u; $("form").hidden = !u; say(""); });
+let turns = 0;
 async function shrink(file) {
-  const img = await createImageBitmap(file), k = Math.min(1, 500 / Math.max(img.width, img.height));
+  const img = await createImageBitmap(file, {imageOrientation: "from-image"}), k = Math.min(1, 900 / Math.max(img.width, img.height));
+  const w = Math.round(img.width * k), h = Math.round(img.height * k), side = turns % 2;
   const c = document.createElement("canvas");
-  c.width = img.width * k; c.height = img.height * k;
-  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-  return c.toDataURL("image/jpeg", 0.75);
+  c.width = side ? h : w; c.height = side ? w : h;
+  const x = c.getContext("2d");
+  x.translate(c.width / 2, c.height / 2);
+  x.rotate(turns * Math.PI / 2);
+  x.drawImage(img, -w / 2, -h / 2, w, h);
+  return c.toDataURL("image/jpeg", 0.72);
 }
+// சேமிக்கும் முன் பார்த்துத் திருப்ப
+async function preview() {
+  const file = $("photo").files[0];
+  $("prev").hidden = $("turn").hidden = !file;
+  if (file) $("prev").src = await shrink(file);
+}
+$("photo").onchange = () => { turns = 0; preview(); };
+$("turn").onclick = () => { turns = (turns + 1) % 4; preview(); };
 $("save").onclick = async () => {
   const name = $("name").value.trim(), file = $("photo").files[0];
   if (!name || !file) return say("பெயரும் போட்டோவும் தேவை.");
   $("save").disabled = true; say("சேமிக்கிறது...");
   try {
     await setDoc(doc(db, "results", $("ev").value), {["p" + $("place").value]: {name, photo: await shrink(file)}}, {merge: true});
-    say("சேமிக்கப்பட்டது ✅"); $("name").value = ""; $("photo").value = "";
+    say("சேமிக்கப்பட்டது ✅"); $("name").value = ""; $("photo").value = ""; turns = 0; preview();
   } catch (e) { say("சேமிக்க முடியவில்லை: " + e.message); }
   $("save").disabled = false;
 };
