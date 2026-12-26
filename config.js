@@ -4,7 +4,8 @@ export const app = initializeApp({
   apiKey: "AIzaSyB_AWPPJsm0UId2JZfW2QkdNWlc6wx04KA",
   authDomain: "knscpongal-2d32d.firebaseapp.com",
   projectId: "knscpongal-2d32d",
-  appId: "1:61477850616:web:8a52b7db75b4b5513e1a0d"
+  appId: "1:61477850616:web:8a52b7db75b4b5513e1a0d",
+  measurementId: "G-0KXBLZP1SE"
 });
 export const db = getFirestore(app);
 export const PLACES = ["🥇 முதல்", "🥈 இரண்டாம்", "🥉 மூன்றாம்"];
