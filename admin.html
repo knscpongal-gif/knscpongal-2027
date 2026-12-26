@@ -3,7 +3,7 @@
 <title>அட்மின்</title>
 <style>body{font-family:sans-serif;background:#183c22;color:#fff;max-width:420px;margin:auto;padding:16px}input,select,button{display:block;width:100%;box-sizing:border-box;font-size:17px;padding:12px;margin:8px 0;border-radius:8px}button{background:#ffd36a;color:#222;border:0}</style></head><body>
 <div id="login"><h2>அட்மின் நுழைவு</h2><input id="mail" type="email" placeholder="ஜிமெயில்"><input id="pass" type="password" placeholder="பாஸ்வேர்டு"><button id="go">நுழை</button></div>
-<div id="form" hidden><h2>வெற்றியாளர் சேர்</h2><select id="ev"></select><div id="now" style="display:flex;gap:8px;text-align:center;font-size:14px"></div><select id="place"></select><input id="name" placeholder="பெயர்"><input id="photo" type="file" accept="image/*"><button id="save">சேமி</button></div>
+<div id="form" hidden><button id="wall">ஏற்றுகிறது...</button><h2>வெற்றியாளர் சேர்</h2><select id="ev"></select><div id="now" style="display:flex;gap:8px;text-align:center;font-size:14px"></div><select id="place"></select><input id="name" placeholder="பெயர்"><input id="photo" type="file" accept="image/*"><button id="save">சேமி</button></div>
 <p id="msg"></p>
 <script type="module">
 import {app, db, events, PLACES} from "./config.js";
@@ -33,6 +33,14 @@ function showSaved() {
 }
 $("ev").onchange = () => { $("name").value = ""; $("photo").value = ""; say(""); showSaved(); };
 showSaved();
+// "வெற்றியாளர்கள்" பொத்தான் on/off
+let wallOn = true;
+const settings = doc(db, "results", "_settings");
+onSnapshot(settings, snap => {
+  wallOn = snap.data()?.wall !== false;
+  $("wall").textContent = "🏆 வெற்றியாளர்கள் பொத்தான்: " + (wallOn ? "ON ✅ (அணைக்க தொடுங்க)" : "OFF ⛔ (போட தொடுங்க)");
+});
+$("wall").onclick = () => setDoc(settings, {wall: !wallOn}).catch(e => say("மாற்ற முடியவில்லை: " + e.message));
 $("go").onclick = () => signInWithEmailAndPassword(auth, $("mail").value.trim(), $("pass").value).catch(() => say("நுழைய முடியவில்லை. ஜிமெயில், பாஸ்வேர்டை சரிபார்க்கவும்."));
 onAuthStateChanged(auth, u => { $("login").hidden = !!u; $("form").hidden = !u; say(""); });
 async function shrink(file) {
