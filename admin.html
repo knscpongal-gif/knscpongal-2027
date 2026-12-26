@@ -3,16 +3,36 @@
 <title>அட்மின்</title>
 <style>body{font-family:sans-serif;background:#183c22;color:#fff;max-width:420px;margin:auto;padding:16px}input,select,button{display:block;width:100%;box-sizing:border-box;font-size:17px;padding:12px;margin:8px 0;border-radius:8px}button{background:#ffd36a;color:#222;border:0}</style></head><body>
 <div id="login"><h2>அட்மின் நுழைவு</h2><input id="mail" type="email" placeholder="ஜிமெயில்"><input id="pass" type="password" placeholder="பாஸ்வேர்டு"><button id="go">நுழை</button></div>
-<div id="form" hidden><h2>வெற்றியாளர் சேர்</h2><select id="ev"></select><select id="place"></select><input id="name" placeholder="பெயர்"><input id="photo" type="file" accept="image/*"><button id="save">சேமி</button></div>
+<div id="form" hidden><h2>வெற்றியாளர் சேர்</h2><select id="ev"></select><div id="now" style="display:flex;gap:8px;text-align:center;font-size:14px"></div><select id="place"></select><input id="name" placeholder="பெயர்"><input id="photo" type="file" accept="image/*"><button id="save">சேமி</button></div>
 <p id="msg"></p>
 <script type="module">
 import {app, db, events, PLACES} from "./config.js";
 import {getAuth, signInWithEmailAndPassword, onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {doc, setDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {doc, setDoc, onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $ = id => document.getElementById(id), auth = getAuth(app), say = t => $("msg").textContent = t;
 const page = new DOMParser().parseFromString(await (await fetch("index.html", {cache: "no-store"})).text(), "text/html");
 for (const e of events(page)) $("ev").add(new Option(e.name, e.id));
 PLACES.forEach((p, i) => $("place").add(new Option(p + " இடம்", i)));
+// தேர்ந்தெடுத்த போட்டியில் ஏற்கனவே சேர்த்தவை
+let stop = () => {};
+function showSaved() {
+  stop();
+  $("now").textContent = "ஏற்றுகிறது...";
+  stop = onSnapshot(doc(db, "results", $("ev").value), snap => {
+    const d = snap.data() || {};
+    $("now").replaceChildren(...PLACES.map((label, i) => {
+      const w = d["p" + i], box = document.createElement("div"), t = document.createElement("div");
+      box.style.cssText = "flex:1;min-width:0;border:1px solid #ffd36a;border-radius:8px;padding:6px";
+      if (w?.photo) { const m = new Image(); m.src = w.photo; m.style.cssText = "width:100%;border-radius:6px"; box.append(m); }
+      t.textContent = label + ": " + (w ? w.name : "இன்னும் சேர்க்கவில்லை");
+      box.append(t);
+      box.onclick = () => { $("place").value = i; $("name").value = w?.name || ""; };
+      return box;
+    }));
+  }, () => $("now").textContent = "ஏற்ற முடியவில்லை");
+}
+$("ev").onchange = () => { $("name").value = ""; $("photo").value = ""; say(""); showSaved(); };
+showSaved();
 $("go").onclick = () => signInWithEmailAndPassword(auth, $("mail").value.trim(), $("pass").value).catch(() => say("நுழைய முடியவில்லை. ஜிமெயில், பாஸ்வேர்டை சரிபார்க்கவும்."));
 onAuthStateChanged(auth, u => { $("login").hidden = !!u; $("form").hidden = !u; say(""); });
 async function shrink(file) {
