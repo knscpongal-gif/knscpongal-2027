@@ -114,7 +114,7 @@ for (const s of document.querySelectorAll(".slide")) {
 .cd,.menubtn{position:fixed;z-index:12;background:#7a1030;color:#ffe27a;border:2px solid #ffd12e;border-radius:30px;font-weight:bold}
 .cd{display:none;left:50%;transform:translateX(-50%);bottom:80px;padding:12px 22px;font-size:22px;white-space:nowrap}
 body:has(.cover.active) .cd{display:block}
-.menubtn{top:52px;left:30px;padding:8px 16px;font-size:18px}
+.menubtn{bottom:150px;left:16px;padding:8px 16px;font-size:18px}
 .menu{position:fixed;inset:0;z-index:30;background:#3b0b1c;overflow-y:auto;padding:16px}
 .menu[hidden]{display:none}
 .menu button{display:block;width:100%;margin:8px 0;padding:14px;text-align:left;font-size:20px;border-radius:12px;border:1px solid #ffd12e;background:#5c1530;color:#fff}
@@ -171,18 +171,13 @@ body:has(.cover.active) .cd{display:block}
 @keyframes boil{to{transform:translate(var(--x),-190px) scale(.3);opacity:0}}
 .spark{position:fixed;width:9px;height:9px;border-radius:50%;z-index:4;pointer-events:none;animation:burst 1.3s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
-.wallbtn{position:fixed;z-index:12;top:104px;right:30px;background:#7a1030;color:#ffe27a;border:2px solid #ffd12e;border-radius:30px;padding:8px 16px;font-size:18px;font-weight:bold}
+.wallbtn{position:fixed;z-index:12;bottom:150px;right:16px;background:#7a1030;color:#ffe27a;border:2px solid #ffd12e;border-radius:30px;padding:8px 16px;font-size:18px;font-weight:bold}
 .wall .win{display:inline-block;width:47%;margin:1%;vertical-align:top;color:#fff}
 .wall .win img{width:100%;height:auto;border-radius:12px;border:3px solid #ffd12e}
 .wall h3{color:#ffe27a;text-align:center}`, document.head, "style");
 
   if (!calm) {
     const intro = add("intro", "");
-    add("pot", "", intro);
-    for (let i = 0; i < 24; i++) {
-      const b = add("", "", intro, "i");
-      b.style.cssText = `left:${42 + Math.random() * 14}%;--x:${Math.random() * 240 - 120}px;animation-delay:${Math.random() * 1.2}s`;
-    }
     add("", "பொங்கலோ பொங்கல்!", intro, "h1");
     const close = () => { intro.style.opacity = 0; setTimeout(() => intro.remove(), 600); };
     intro.onclick = close;
