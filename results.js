@@ -40,7 +40,7 @@ const cane = art(26, 90, "<rect x='7' width='12' height='90' fill='#5b2a6e'/><re
 const pot = art(100, 110, "<path d='M35 30Q20 0 38 8Q40 20 45 28ZM65 30Q82 0 62 8Q60 20 55 28Z' fill='#4caf3a'/><path d='M28 36Q30 18 40 28Q50 10 60 28Q72 18 72 36Z' fill='#fff8e1'/><path d='M28 36H72L68 46Q94 58 88 80Q82 102 50 102Q18 102 12 80Q6 58 32 46Z' fill='#c4561f'/><rect x='25' y='34' width='50' height='8' rx='4' fill='#e8772e'/><path d='M15 68Q50 82 85 68' stroke='#fff' stroke-width='4' fill='none'/><path d='M16 78Q50 93 84 78' stroke='#ffd12e' stroke-width='5' fill='none'/><circle cx='50' cy='60' r='7' fill='#ffd12e'/><path d='M25 108L40 92M75 108L60 92' stroke='#7a3b10' stroke-width='6'/>");
 const theme = document.createElement("style");
 theme.textContent = `
-.slide:not(.cover){background:${toran} top left/60px 46px repeat-x, linear-gradient(170deg,#8e1b3a 0%,#b8430f 50%,#1f6b35 100%);padding-top:56px;padding-left:28px;padding-right:28px}
+.slide:not(.cover){background:${toran} top left/60px 46px repeat-x, linear-gradient(170deg,#8e1b3a 0%,#b8430f 50%,#1f6b35 100%);padding-top:110px;padding-left:28px;padding-right:28px}
 .presentation::before,.presentation::after{content:"";position:absolute;top:46px;bottom:0;width:22px;background:${cane} repeat-y;background-size:22px;z-index:5;pointer-events:none}
 .presentation::before{left:0}.presentation::after{right:0;transform:scaleX(-1)}
 body::before,body::after{content:"";z-index:6;position:fixed;bottom:4px;width:min(15vw,90px);aspect-ratio:10/11;background:${pot} center/contain no-repeat;pointer-events:none}
@@ -114,7 +114,7 @@ for (const s of document.querySelectorAll(".slide")) {
 .cd,.menubtn{position:fixed;z-index:12;background:#7a1030;color:#ffe27a;border:2px solid #ffd12e;border-radius:30px;font-weight:bold}
 .cd{display:none;left:50%;transform:translateX(-50%);bottom:80px;padding:12px 22px;font-size:22px;white-space:nowrap}
 body:has(.cover.active) .cd{display:block}
-.menubtn{bottom:150px;left:16px;padding:8px 16px;font-size:18px}
+.menubtn{top:52px;left:30px;padding:8px 16px;font-size:18px}
 .menu{position:fixed;inset:0;z-index:30;background:#3b0b1c;overflow-y:auto;padding:16px}
 .menu[hidden]{display:none}
 .menu button{display:block;width:100%;margin:8px 0;padding:14px;text-align:left;font-size:20px;border-radius:12px;border:1px solid #ffd12e;background:#5c1530;color:#fff}
@@ -182,6 +182,7 @@ body:has(.cover.active) .cd{display:block}
     const close = () => { intro.style.opacity = 0; setTimeout(() => intro.remove(), 600); };
     intro.onclick = close;
     setTimeout(close, 3200);
+
 
     setInterval(() => {
       if (document.hidden || !document.querySelector(".cover.active")) return;
