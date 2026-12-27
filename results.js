@@ -548,3 +548,20 @@ body:has(.cover.active) .live.on{display:block}
     if (new URLSearchParams(location.search).get("e") === ev.id) window.showSlide(slides.indexOf(slide));
   }
 }
+
+// குடிமகனே(ளே): கிஃப் & விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !/குடிமகனே|குடிப்பதற்கு/.test(h1.textContent)) continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+  img.src = "kudimagane.gif";
+  img.alt = "தண்ணீர் குடிக்கும் போட்டி";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. ஒரு லிட்டர் பாட்டில் தண்ணீரைக் குடிக்க வேண்டும்.<br>2. தண்ணீர் வெளியே சிந்தக் கூடாது.<br>3. முழுவதும் குடித்தால் மட்டுமே கணக்கில் எடுத்துக்கொள்ளப்படும்.<br>4. தண்ணீர் சிந்தினால் கணக்கில் எடுத்துக்கொள்ளப்பட மாட்டாது.<br>5. குறைந்த நேரத்தில் குடிப்பவருக்குப் பரிசு.";
+  h3.before(img, title, rules);
+}
