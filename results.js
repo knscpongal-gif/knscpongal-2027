@@ -446,3 +446,21 @@ body:has(.cover.active) .live.on{display:block}
     group("✅ முடிந்தவை", list.filter(e => st[e.id] === "done"));
   });
 }
+
+// வேகம்: பார்க்கும் பக்கம் + பக்கத்துப் பக்கங்களின் படங்கள் மட்டும் இறங்கும்
+{
+  const slides = [...document.querySelectorAll(".slide")];
+  const sync = () => {
+    const at = slides.findIndex(s => s.classList.contains("active"));
+    slides.forEach((s, i) => s.querySelectorAll("img").forEach(img => {
+      if (Math.abs(i - at) <= 1) {
+        if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+      } else if (!img.complete && img.getAttribute("src") && !img.src.startsWith("data:")) {
+        img.dataset.src = img.getAttribute("src");
+        img.removeAttribute("src");
+      }
+    }));
+  };
+  slides.forEach(s => new MutationObserver(sync).observe(s, {attributes: true, attributeFilter: ["class"]}));
+  sync();
+}
