@@ -392,3 +392,20 @@ for (const s of document.querySelectorAll(".slide")) {
   rules.innerHTML = "1. வட்டத்தில் 1 முதல் 8 வரை எண்கள் பிரித்து வைக்கப்படும்.<br>2. இசை ஒலிக்கும்போது அனைவரும் வட்டத்தைச் சுற்றி நடக்க வேண்டும்.<br>3. இசை நின்றதும் ஏதேனும் ஒரு எண்ணில் நிற்க வேண்டும்.<br>4. சீட்டு குலுக்கி ஒரு எண் எடுக்கப்படும். அந்த எண்ணில் நிற்பவர்கள் அவுட், வெளியே வர வேண்டும்.<br>5. கடைசி வரை இருப்பவருக்கு முதல் பரிசு.";
   h3.before(img, title, rules);
 }
+
+// Backpack: கிஃப் & விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || h1.textContent.trim() !== "Backpack") continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+  img.src = "backpack.gif";
+  img.alt = "Backpack பலூன் போட்டி";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. முதுகில் வாளி கட்டப்பட்டிருக்கும்.<br>2. பலூனைக் கையால் மேலே தட்டி விட மட்டுமே வேண்டும்.<br>3. பலூனுக்குக் கீழே நகர்ந்து சென்று, அதை வாளியில் விழ வைக்க வேண்டும்.<br>4. பலூனைக் கையால் பிடித்து வாளியில் போடக் கூடாது.<br>5. நேரம் கணக்கிடப்படும். குறைந்த நேரத்தில் போடுபவருக்குப் பரிசு.";
+  h3.before(img, title, rules);
+}
