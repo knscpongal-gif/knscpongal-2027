@@ -326,10 +326,9 @@ body,button,input,select{font-family:"Noto Sans Tamil",Arial,sans-serif}
     } catch { status.remove(); embed(); }
   };
 
-  const menu = document.querySelector(".menu");
-  const entry = add("button", "", "📸 பழைய நினைவுகள்", menu);
-  menu.children[0].after(entry);
-  entry.onclick = () => { menu.hidden = true; open(); };
+  const entry = add("button", "oldbtn", "📸 பழைய நினைவுகள்", document.body);
+  add("style", "", ".oldbtn{position:fixed;z-index:12;left:16px;bottom:150px;background:#7a1030;color:#ffe27a;border:2px solid #ffd12e;border-radius:30px;padding:8px 16px;font-size:18px;font-weight:bold}", document.head);
+  entry.onclick = open;
 }
 
 // வர்ணனை இங்கே வாலி எங்கே: கிஃப் & விதிமுறைகள்
