@@ -408,3 +408,41 @@ for (const s of document.querySelectorAll(".slide")) {
   rules.innerHTML = "1. முதுகில் வாளி கட்டப்பட்டிருக்கும்.<br>2. பலூனைக் கையால் மேலே தட்டி விட மட்டுமே வேண்டும்.<br>3. பலூனுக்குக் கீழே நகர்ந்து சென்று, அதை வாளியில் விழ வைக்க வேண்டும்.<br>4. பலூனைக் கையால் பிடித்து வாளியில் போடக் கூடாது.<br>5. நேரம் கணக்கிடப்படும். குறைந்த நேரத்தில் போடுபவருக்குப் பரிசு.";
   h3.before(img, title, rules);
 }
+
+// 📢 இப்போ என்ன நடக்குது (அட்மின் குறிப்பதை வைத்து)
+{
+  const add = (tag, cls, text, parent) => {
+    const e = document.createElement(tag);
+    e.className = cls; e.textContent = text; parent.append(e); return e;
+  };
+  add("style", "", `
+.live{position:fixed;z-index:11;left:30px;right:30px;top:160px;max-height:45vh;overflow-y:auto;display:none;background:#3b0b1cee;border:2px solid #ffd12e;border-radius:16px;padding:10px 14px}
+body:has(.cover.active) .live.on{display:block}
+.live button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font-size:19px;padding:6px 0}
+.live summary{color:#ffe27a;font-size:18px;padding:6px 0}`, document.head);
+  const box = add("div", "live", "", document.body);
+  const slides = [...document.querySelectorAll(".slide")];
+  const list = events(document).map(e => {
+    const slide = e.head.closest(".slide");
+    return {id: e.id, name: e.name, i: slides.indexOf(slide), when: slide.querySelector(".when")?.textContent || ""};
+  });
+  const row = (label, ev, parent) => add("button", "", `${label}${ev.name} – ${ev.when}`, parent).onclick = () => window.showSlide(ev.i);
+  const group = (title, items) => {
+    if (!items.length) return;
+    const d = add("details", "", "", box);
+    add("summary", "", `${title} (${items.length})`, d);
+    items.forEach(ev => row("", ev, d));
+  };
+  onSnapshot(doc(db, "results", "_settings"), snap => {
+    const d = snap.data() || {}, st = d.st || {};
+    const cur = list.find(e => e.id === d.now);
+    const from = cur ? list.indexOf(cur) + 1 : 0;
+    const next = list.slice(from).find(e => !st[e.id]);
+    box.classList.toggle("on", !!cur || Object.keys(st).length > 0);
+    box.replaceChildren();
+    if (cur) row("🔴 இப்போ: ", cur, box);
+    if (next) row("⏭ அடுத்தது: ", next, box);
+    group("⏳ தாமதம்", list.filter(e => st[e.id] === "late"));
+    group("✅ முடிந்தவை", list.filter(e => st[e.id] === "done"));
+  });
+}

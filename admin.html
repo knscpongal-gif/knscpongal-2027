@@ -3,7 +3,7 @@
 <title>அட்மின்</title>
 <style>body{font-family:sans-serif;background:#183c22;color:#fff;max-width:420px;margin:auto;padding:16px}input,select,button{display:block;width:100%;box-sizing:border-box;font-size:17px;padding:12px;margin:8px 0;border-radius:8px}button{background:#ffd36a;color:#222;border:0}#wall{position:fixed;top:8px;right:8px;width:auto;margin:0;padding:6px 10px;font-size:12px;border-radius:20px}body{padding-top:48px}#prev{width:100%;border-radius:8px}[hidden]{display:none!important}</style></head><body>
 <div id="login"><h2>அட்மின் நுழைவு</h2><input id="mail" type="email" placeholder="ஜிமெயில்"><input id="pass" type="password" placeholder="பாஸ்வேர்டு"><button id="go">நுழை</button></div>
-<div id="form" hidden><button id="wall">ஏற்றுகிறது...</button><h2>வெற்றியாளர் சேர்</h2><select id="ev"></select><div id="now" style="display:flex;gap:8px;text-align:center;font-size:14px"></div><select id="place"></select><input id="name" placeholder="பெயர்"><input id="photo" type="file" accept="image/*"><img id="prev" alt="" hidden><button id="turn" type="button" hidden>↻ போட்டோவை திருப்பு</button><button id="save">சேமி</button></div>
+<div id="form" hidden><button id="wall">ஏற்றுகிறது...</button><h2>வெற்றியாளர் சேர்</h2><select id="ev"></select><div style="display:flex;gap:6px"><button id="sNow" type="button">▶ இப்போ நடக்குது</button><button id="sDone" type="button">✅ முடிந்தது</button><button id="sLate" type="button">⏳ தாமதம்</button><button id="sClear" type="button">✖ நீக்கு</button></div><div id="state"></div><div id="now" style="display:flex;gap:8px;text-align:center;font-size:14px"></div><select id="place"></select><input id="name" placeholder="பெயர்"><input id="photo" type="file" accept="image/*"><img id="prev" alt="" hidden><button id="turn" type="button" hidden>↻ போட்டோவை திருப்பு</button><button id="save">சேமி</button></div>
 <p id="msg"></p>
 <script type="module">
 import {app, db, events, PLACES} from "./config.js";
@@ -66,7 +66,26 @@ onSnapshot(settings, snap => {
   wallOn = snap.data()?.wall !== false;
   $("wall").textContent = wallOn ? "🏆 ON ✅" : "🏆 OFF ⛔";
 });
-$("wall").onclick = () => setDoc(settings, {wall: !wallOn}).catch(e => say("மாற்ற முடியவில்லை: " + e.message));
+$("wall").onclick = () => setDoc(settings, {wall: !wallOn}, {merge: true}).catch(e => say("மாற்ற முடியவில்லை: " + e.message));
+// போட்டியின் நிலை: இப்போ / முடிந்தது / தாமதம்
+let live = {};
+const showState = () => {
+  const id = $("ev").value, v = live.st?.[id];
+  $("state").textContent = "நிலை: " + (live.now === id ? "🔴 இப்போ நடக்குது" : v === "done" ? "✅ முடிந்தது" : v === "late" ? "⏳ தாமதம்" : "குறிக்கவில்லை");
+};
+onSnapshot(settings, snap => { live = snap.data() || {}; showState(); });
+$("ev").addEventListener("change", showState);
+async function mark(kind) {
+  const id = $("ev").value, data = {st: {[id]: kind === "done" || kind === "late" ? kind : deleteField()}};
+  if (kind === "now") data.now = id;
+  else if (live.now === id) data.now = deleteField();
+  try { await setDoc(settings, data, {merge: true}); say("நிலை சேமிக்கப்பட்டது ✅"); }
+  catch (e) { say("சேமிக்க முடியவில்லை: " + e.message); }
+}
+$("sNow").onclick = () => mark("now");
+$("sDone").onclick = () => mark("done");
+$("sLate").onclick = () => mark("late");
+$("sClear").onclick = () => mark("clear");
 $("go").onclick = () => signInWithEmailAndPassword(auth, $("mail").value.trim(), $("pass").value).catch(() => say("நுழைய முடியவில்லை. ஜிமெயில், பாஸ்வேர்டை சரிபார்க்கவும்."));
 onAuthStateChanged(auth, u => { $("login").hidden = !!u; $("form").hidden = !u; say(""); });
 let turns = 0;
