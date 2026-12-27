@@ -278,7 +278,7 @@ body,button,input,select{font-family:"Noto Sans Tamil",Arial,sans-serif}
 // 📸 பழைய நினைவுகள் (Google Drive)
 {
   const FOLDER = "1NsNZxqk15P-Sa9tXpv0AmyPwUxHXF2sI";
-  const KEY = ""; // Drive API key கிடைத்ததும் இங்கே ஒட்டுங்கள்
+  const KEY = "AIzaSyB3WtVNSCXvJbSQGoKD5Qkhs4aA6iwtYLM";
   const add = (tag, cls, text, parent) => {
     const e = document.createElement(tag);
     e.className = cls; e.textContent = text; parent.append(e); return e;
