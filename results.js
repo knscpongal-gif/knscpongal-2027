@@ -14,7 +14,7 @@ for (const ev of events(document)) {
       const w = d["p" + i];
       if (!w) return [];
       const el = document.createElement("div"), p = document.createElement("p");
-      el.className = "win p" + i;
+      el.className = "win p" + i; el.dataset.ev = ev.name;
       if (w.photo) { const m = new Image(); m.src = w.photo; el.append(m); }
       p.textContent = label + " இடம்: " + w.name;
       el.append(p);
@@ -463,4 +463,72 @@ body:has(.cover.active) .live.on{display:block}
   };
   slides.forEach(s => new MutationObserver(sync).observe(s, {attributes: true, attributeFilter: ["class"]}));
   sync();
+}
+
+// 🏅 சான்றிதழ் கார்டு & 🔗 போட்டி பகிர்
+{
+  const make = (cls, text) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; return b; };
+  const css = document.createElement("style");
+  css.textContent = ".certbtn,.sharebtn{display:block;margin:6px auto;background:#ffd12e;color:#3b0b1c;border:0;border-radius:30px;padding:10px 18px;font-size:16px;font-weight:bold}";
+  document.head.append(css);
+  const base = location.origin + location.pathname;
+
+  const decorate = () => document.querySelectorAll(".win").forEach(w => {
+    if (!w.querySelector(".certbtn")) w.append(make("certbtn", "🏅 சான்றிதழ் பகிர்"));
+  });
+  new MutationObserver(decorate).observe(document.body, {childList: true, subtree: true});
+  decorate();
+
+  async function certificate(win) {
+    await document.fonts.load('800 60px "Noto Sans Tamil"', "பொங்கல்").catch(() => {});
+    const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+    const x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 0, 1350);
+    g.addColorStop(0, "#8e1b3a"); g.addColorStop(.55, "#b8430f"); g.addColorStop(1, "#1f6b35");
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+    x.strokeStyle = "#ffd12e"; x.lineWidth = 14; x.strokeRect(30, 30, 1020, 1290); x.lineWidth = 4; x.strokeRect(54, 54, 972, 1242);
+    x.textAlign = "center";
+    const line = (text, y, size, color = "#fff") => { x.fillStyle = color; x.font = `800 ${size}px "Noto Sans Tamil", sans-serif`; x.fillText(text, 540, y, 920); };
+    line("நேதாஜி சுபாஷ் சந்திரபோஸ் இளைஞர் மன்றம், கூரனூர்", 130, 34);
+    line("28ஆம் ஆண்டு பொங்கல் விழா 2027", 205, 52, "#ffe27a");
+    line("🏆 வெற்றிச் சான்றிதழ் 🏆", 300, 62);
+    const img = win.querySelector("img");
+    if (img) {
+      await img.decode().catch(() => {});
+      const k = Math.min(860 / img.naturalWidth, 620 / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
+      const left = 540 - w / 2, top = 360 + (620 - h) / 2;
+      x.drawImage(img, left, top, w, h);
+      x.lineWidth = 8; x.strokeRect(left, top, w, h);
+    }
+    const text = win.querySelector("p").textContent, cut = text.indexOf(":");
+    line(text.slice(cut + 1).trim(), 1075, 76, "#ffe27a");
+    line(text.slice(0, cut).trim(), 1160, 48);
+    line(win.dataset.ev, 1230, 40);
+    line("வாழ்த்துகள்! 🌾", 1285, 34, "#ffe27a");
+    const blob = await new Promise(r => c.toBlob(r, "image/png"));
+    const file = new File([blob], "pongal-certificate.png", {type: "image/png"});
+    if (navigator.canShare?.({files: [file]})) {
+      await navigator.share({files: [file], text: "28ஆம் ஆண்டு பொங்கல் விழா 🌾 " + base}).catch(() => {});
+    } else {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+    }
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".certbtn");
+    if (b) certificate(b.closest(".win"));
+  });
+
+  const slides = [...document.querySelectorAll(".slide")];
+  for (const ev of events(document)) {
+    const slide = ev.head.closest(".slide");
+    const b = make("sharebtn", "🔗 இந்தப் போட்டியைப் பகிர்");
+    ev.head.before(b);
+    b.onclick = () => {
+      const url = base + "?e=" + encodeURIComponent(ev.id), text = `${ev.name} 🌾 28ஆம் ஆண்டு பொங்கல் விழா`;
+      if (navigator.share) navigator.share({text, url}).catch(() => {});
+      else location.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url);
+    };
+    if (new URLSearchParams(location.search).get("e") === ev.id) window.showSlide(slides.indexOf(slide));
+  }
 }
