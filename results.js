@@ -331,3 +331,14 @@ body,button,input,select{font-family:"Noto Sans Tamil",Arial,sans-serif}
   menu.children[0].after(entry);
   entry.onclick = () => { menu.hidden = true; open(); };
 }
+
+// வர்ணனை இங்கே வாலி எங்கே: கிஃப் & விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("வர்ணனை")) continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+  const img = document.createElement("img");
+  img.src = "varnanai.gif";
+  img.alt = "வர்ணனை இங்கே வாலி எங்கே போட
