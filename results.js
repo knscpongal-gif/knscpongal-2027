@@ -375,3 +375,20 @@ for (const s of document.querySelectorAll(".slide")) {
   const head = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("விதிமுறைகள்"));
   head?.before(img);
 }
+
+// எண்ணோடும் இசையோடும்: படம் & விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("எண்ணோடும்")) continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+  img.src = s.querySelector("h2")?.textContent.includes("பெண்கள்") ? "ennodum-girls.gif" : "ennodum.jpg";
+  img.alt = "எண்ணோடும் இசையோடும் போட்டி";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. வட்டத்தில் 1 முதல் 8 வரை எண்கள் பிரித்து வைக்கப்படும்.<br>2. இசை ஒலிக்கும்போது அனைவரும் வட்டத்தைச் சுற்றி நடக்க வேண்டும்.<br>3. இசை நின்றதும் ஏதேனும் ஒரு எண்ணில் நிற்க வேண்டும்.<br>4. சீட்டு குலுக்கி ஒரு எண் எடுக்கப்படும். அந்த எண்ணில் நிற்பவர்கள் அவுட், வெளியே வர வேண்டும்.<br>5. கடைசி வரை இருப்பவருக்கு முதல் பரிசு.";
+  h3.before(img, title, rules);
+}
