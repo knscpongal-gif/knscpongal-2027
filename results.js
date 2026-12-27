@@ -349,3 +349,29 @@ for (const s of document.querySelectorAll(".slide")) {
   rules.innerHTML = "1. ஒருவரின் கண்கள் கட்டப்படும்.<br>2. மற்றொருவர் மைக்கில் சொல்லும் வழிமுறைகளைக் கேட்டு விளையாட வேண்டும்.<br>3. ஒரு வாளியிலிருந்து ஜக்கில் தண்ணீர் எடுத்துச் சென்று, குறிப்பிட்ட தூரத்தில் உள்ள இன்னொரு வாளியை (அல்லது சிறிய பாத்திரத்தை) நிரப்ப வேண்டும்.<br>4. நேரம் கணக்கிடப்படும். குறைந்த நேரத்தில் நிரப்புபவருக்குப் பரிசு.";
   h3.before(img, make("h3", "போட்டி விதிமுறைகள்"), rules);
 }
+
+// கபாடி (3 பிரிவுகள்): எளிய விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || h1.textContent.trim() !== "கபாடி") continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const title = document.createElement("h3"), rules = document.createElement("p");
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. ஒரு அணிக்கு 7 பேர் விளையாட வேண்டும்.<br>2. ரைடு செல்பவர் மூச்சு விடாமல் “கபடி கபடி” என்று பாட வேண்டும்.<br>3. எதிரணியினரைத் தொட்டுவிட்டுத் தன் பக்கம் திரும்பினால் புள்ளி.<br>4. ரைடரைப் பிடித்து நிறுத்தினால் அவர் அவுட்.<br>5. கோட்டுக்கு வெளியே சென்றால் அவுட்.<br>6. அதிக புள்ளி பெறும் அணி வெற்றி.<br>7. நடுவர் தீர்ப்பே இறுதியானது.";
+  h3.before(title, rules);
+}
+
+// கபாடி கிஃப்: 18 வயதுக்குட்பட்டோர் ஒன்று, மற்ற இரண்டுக்கும் ஒன்று
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1"), h2 = s.querySelector("h2");
+  if (!h1 || !h2 || h1.textContent.trim() !== "கபாடி") continue;
+  const img = document.createElement("img");
+  img.src = h2.textContent.includes("18 வயதுக்குட்பட்டோர்") ? "kabaddi-kids.gif" : "kabaddi-adults.gif";
+  img.alt = "கபாடி " + h2.textContent;
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  const head = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("விதிமுறைகள்"));
+  head?.before(img);
+}
