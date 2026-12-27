@@ -341,4 +341,11 @@ for (const s of document.querySelectorAll(".slide")) {
   const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
   const img = document.createElement("img");
   img.src = "varnanai.gif";
-  img.alt = "வர்ணனை இங்கே வாலி எங்கே போட
+  img.alt = "வர்ணனை இங்கே வாலி எங்கே போட்டி";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  const rules = make("p", "");
+  rules.className = "rules";
+  rules.innerHTML = "1. ஒருவரின் கண்கள் கட்டப்படும்.<br>2. மற்றொருவர் மைக்கில் சொல்லும் வழிமுறைகளைக் கேட்டு விளையாட வேண்டும்.<br>3. ஒரு வாளியிலிருந்து ஜக்கில் தண்ணீர் எடுத்துச் சென்று, குறிப்பிட்ட தூரத்தில் உள்ள இன்னொரு வாளியை (அல்லது சிறிய பாத்திரத்தை) நிரப்ப வேண்டும்.<br>4. நேரம் கணக்கிடப்படும். குறைந்த நேரத்தில் நிரப்புபவருக்குப் பரிசு.";
+  h3.before(img, make("h3", "போட்டி விதிமுறைகள்"), rules);
+}
