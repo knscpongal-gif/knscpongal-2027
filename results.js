@@ -484,25 +484,41 @@ body:has(.cover.active) .live.on{display:block}
     const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
     const x = c.getContext("2d");
     const g = x.createLinearGradient(0, 0, 0, 1350);
-    g.addColorStop(0, "#8e1b3a"); g.addColorStop(.55, "#b8430f"); g.addColorStop(1, "#1f6b35");
+    g.addColorStop(0, "#4a0620"); g.addColorStop(.55, "#a3152f"); g.addColorStop(1, "#4a0620");
     x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
-    x.strokeStyle = "#ffd12e"; x.lineWidth = 14; x.strokeRect(30, 30, 1020, 1290); x.lineWidth = 4; x.strokeRect(54, 54, 972, 1242);
+    const poly = (color, ...pts) => { x.fillStyle = color; x.beginPath(); pts.forEach(([a, b]) => x.lineTo(a, b)); x.fill(); };
+    for (let i = 0; i < 28; i++) {
+      const a = i * Math.PI / 14;
+      poly("#ffd12e22", [540, 670], [540 + 1200 * Math.cos(a), 670 + 1200 * Math.sin(a)], [540 + 1200 * Math.cos(a + .1), 670 + 1200 * Math.sin(a + .1)]);
+    }
+    for (let i = 0; i < 170; i++) {
+      x.fillStyle = ["#ffd12e", "#2fbf71", "#ff5d8f", "#4aa8ff", "#fff"][i % 5];
+      x.fillRect((i % 2 ? 62 : 990) + (i * 17) % 18, 130 + (i * 631) % 1140, 14, 7);
+    }
+    for (let i = 0; i < 12; i++) poly(["#2fbf71", "#ffd12e", "#4aa8ff", "#ff5d8f"][i % 4], [60 + i * 80, 60], [140 + i * 80, 60], [100 + i * 80, 112]);
+    const gold = x.createLinearGradient(0, 0, 1080, 1350);
+    ["#b77b07", "#fff2a8", "#d99a12", "#fff2a8", "#b77b07"].forEach((col, i) => gold.addColorStop(i / 4, col));
+    x.strokeStyle = gold; x.lineWidth = 22; x.strokeRect(30, 30, 1020, 1290); x.lineWidth = 4; x.strokeRect(54, 54, 972, 1242);
     x.textAlign = "center";
     const line = (text, y, size, color = "#fff") => { x.fillStyle = color; x.font = `800 ${size}px "Noto Sans Tamil", sans-serif`; x.fillText(text, 540, y, 920); };
-    line("நேதாஜி சுபாஷ் சந்திரபோஸ் இளைஞர் மன்றம், கூரனூர்", 130, 34);
-    line("28ஆம் ஆண்டு பொங்கல் விழா 2027", 205, 52, "#ffe27a");
-    line("🏆 வெற்றிச் சான்றிதழ் 🏆", 300, 62);
+    line("நேதாஜி சுபாஷ் சந்திரபோஸ் இளைஞர் மன்றம், கூரனூர்", 158, 34);
+    line("28ஆம் ஆண்டு பொங்கல் விழா 2027", 228, 52, "#ffe27a");
+    x.shadowColor = "#000a"; x.shadowBlur = 16;
+    line("🏆 வெற்றிச் சான்றிதழ் 🏆", 320, 68, gold);
+    x.shadowBlur = 0;
     const img = win.querySelector("img");
     if (img) {
       await img.decode().catch(() => {});
       const k = Math.min(860 / img.naturalWidth, 620 / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
       const left = 540 - w / 2, top = 360 + (620 - h) / 2;
+      x.shadowColor = "#ffd12e"; x.shadowBlur = 45; x.fillStyle = gold; x.fillRect(left, top, w, h); x.shadowBlur = 0;
       x.drawImage(img, left, top, w, h);
-      x.lineWidth = 8; x.strokeRect(left, top, w, h);
+      x.lineWidth = 14; x.strokeRect(left, top, w, h);
     }
     const text = win.querySelector("p").textContent, cut = text.indexOf(":");
-    line(text.slice(cut + 1).trim(), 1075, 76, "#ffe27a");
-    line(text.slice(0, cut).trim(), 1160, 48);
+    poly(gold, [90, 1005], [990, 1005], [945, 1055], [990, 1105], [90, 1105], [135, 1055]);
+    line(text.slice(cut + 1).trim(), 1080, 68, "#4a0620");
+    line(text.slice(0, cut).trim(), 1170, 50);
     line(win.dataset.ev, 1230, 40);
     line("வாழ்த்துகள்! 🌾", 1285, 34, "#ffe27a");
     const blob = await new Promise(r => c.toBlob(r, "image/png"));
