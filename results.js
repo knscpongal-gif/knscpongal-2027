@@ -59,7 +59,7 @@ for (const s of document.querySelectorAll(".slide")) {
   if (!head) continue;
   head.nextElementSibling.innerHTML = "1. தொடக்கக் கோட்டில் தயாராக நிற்க வேண்டும்.<br>2. விசில் அடித்ததும் ஓடத் தொடங்க வேண்டும்.<br>3. முடிவுக் கோட்டை முதலில் கடப்பவர் முதல் பரிசு.<br>4. நடுவர் தீர்ப்பே இறுதியானது.";
   const img = document.createElement("img");
-  img.src = h2.textContent.includes("பெண்கள்") ? "100m-girls.gif" : "100m-boys.gif";
+  img.src = h2.textContent.includes("பெண்கள்") ? "100m-girls.webp" : "100m-boys.webp";
   img.alt = h1.textContent + " " + h2.textContent;
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -74,7 +74,7 @@ for (const s of document.querySelectorAll(".slide")) {
   if (!head) continue;
   head.nextElementSibling.innerHTML = "1. விசில் அடித்ததும் ஓடத் தொடங்க வேண்டும்.<br>2. பைக் போன்ற வாகனங்களில் ஏறி வந்து ஏமாற்றக் கூடாது.<br>3. கூரனூர் விநாயகர் கோவிலில் தொடங்கி, அங்கேயே முடிக்க வேண்டும்.<br><br><b>வழித்தடம்:</b><br>கூரனூர் விநாயகர் கோவில் → கூரனூர் நால்ரோடு → தேவணாபுரம் KVK → சுள்ளிபாளையம் → கூரனூர் விநாயகர் கோவில்";
   const img = document.createElement("img");
-  img.src = "marathon.gif";
+  img.src = "marathon.webp";
   img.alt = "5 கி.மீ மாரத்தான்";
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -92,7 +92,7 @@ for (const s of document.querySelectorAll(".slide")) {
   if (!head) continue;
   head.nextElementSibling.innerHTML = "1. குனிந்த நிலையில், முதுகில் தண்ணீர் டம்ளருடன் தொடக்கக் கோட்டில் ஆரம்பிக்க வேண்டும்.<br>2. தண்ணீர் சிந்தக் கூடாது.<br>3. டம்ளரைக் கையால் பிடிக்கக் கூடாது.<br>4. முடிவுக் கோடு வரை சென்று, U-turn அடித்து, மீண்டும் தொடக்கக் கோட்டுக்கே வர வேண்டும்.";
   const img = document.createElement("img");
-  img.src = "thanni-lorry.gif";
+  img.src = "thanni-lorry.webp";
   img.alt = "தண்ணி லாரி போட்டி";
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -339,7 +339,7 @@ for (const s of document.querySelectorAll(".slide")) {
   if (!h3) continue;
   const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
   const img = document.createElement("img");
-  img.src = "varnanai.gif";
+  img.src = "varnanai.webp";
   img.alt = "வர்ணனை இங்கே வாலி எங்கே போட்டி";
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -367,7 +367,7 @@ for (const s of document.querySelectorAll(".slide")) {
   const h1 = s.querySelector("h1"), h2 = s.querySelector("h2");
   if (!h1 || !h2 || h1.textContent.trim() !== "கபாடி") continue;
   const img = document.createElement("img");
-  img.src = h2.textContent.includes("18 வயதுக்குட்பட்டோர்") ? "kabaddi-kids.gif" : "kabaddi-adults.gif";
+  img.src = h2.textContent.includes("18 வயதுக்குட்பட்டோர்") ? "kabaddi-kids.webp" : "kabaddi-adults.webp";
   img.alt = "கபாடி " + h2.textContent;
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -382,7 +382,7 @@ for (const s of document.querySelectorAll(".slide")) {
   const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
   if (!h3) continue;
   const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
-  img.src = s.querySelector("h2")?.textContent.includes("பெண்கள்") ? "ennodum-girls.gif" : "ennodum.jpg";
+  img.src = s.querySelector("h2")?.textContent.includes("பெண்கள்") ? "ennodum-girls.webp" : "ennodum.jpg";
   img.alt = "எண்ணோடும் இசையோடும் போட்டி";
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -399,7 +399,7 @@ for (const s of document.querySelectorAll(".slide")) {
   const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
   if (!h3) continue;
   const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
-  img.src = "backpack.gif";
+  img.src = "backpack.webp";
   img.alt = "Backpack பலூன் போட்டி";
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -556,7 +556,7 @@ for (const s of document.querySelectorAll(".slide")) {
   const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
   if (!h3) continue;
   const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
-  img.src = "kudimagane.gif";
+  img.src = "kudimagane.webp";
   img.alt = "தண்ணீர் குடிக்கும் போட்டி";
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -573,7 +573,7 @@ for (const s of document.querySelectorAll(".slide")) {
   const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
   if (!h3) continue;
   const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
-  img.src = "oothi-thallu.gif";
+  img.src = "oothi-thallu.webp";
   img.alt = "ஊதி தள்ளு போட்டி";
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -590,7 +590,7 @@ for (const s of document.querySelectorAll(".slide")) {
   const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
   if (!h3) continue;
   const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
-  img.src = "thalai-bucket.gif";
+  img.src = "thalai-bucket.webp";
   img.alt = "தலையில் வாளி பலூன் போட்டி";
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -607,7 +607,7 @@ for (const s of document.querySelectorAll(".slide")) {
   const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
   if (!h3) continue;
   const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
-  img.src = "parakkum-kambalam.gif";
+  img.src = "parakkum-kambalam.webp";
   img.alt = "பறக்கும் கம்பளம் போட்டி";
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -624,7 +624,7 @@ for (const s of document.querySelectorAll(".slide")) {
   const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
   if (!h3) continue;
   const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
-  img.src = "ottrai-kaal.gif";
+  img.src = "ottrai-kaal.webp";
   img.alt = "ஒற்றைக் கால் குதிரை போட்டி";
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -641,7 +641,7 @@ for (const s of document.querySelectorAll(".slide")) {
   const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
   if (!h3) continue;
   const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
-  img.src = "pudichuko.gif";
+  img.src = "pudichuko.webp";
   img.alt = "புடிச்சுக்கோ கடிச்சுக்கோ போட்டி";
   img.onerror = () => { if (img.getAttribute("src")) img.style.display = "none"; };
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -670,7 +670,7 @@ for (const s of document.querySelectorAll(".slide")) {
   if (!h1 || !h1.textContent.includes("அந்த குயில்")) continue;
   const head = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("விதிமுறைகள்"));
   const img = document.createElement("img");
-  img.src = "kuyil.gif";
+  img.src = "kuyil.webp";
   img.alt = "குயில்";
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -684,7 +684,7 @@ for (const s of document.querySelectorAll(".slide")) {
   const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
   if (!h3) continue;
   const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
-  img.src = "paattu.gif";
+  img.src = "paattu.webp";
   img.alt = "பாட்டுக்குப் பாட்டு போட்டி";
   img.loading = "lazy";
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
@@ -693,3 +693,28 @@ for (const s of document.querySelectorAll(".slide")) {
   rules.innerHTML = "1. நடுவர் சொல்லும் தமிழ் எழுத்தில் தொடங்கும் பாடலைப் பாட வேண்டும்.<br>2. இரண்டு வரிகள் பாட வேண்டும்.<br>3. எழுத்தைச் சொன்ன பிறகு 1 நிமிடத்துக்கு மேல் பாடாமல் இருந்தால் அவுட்.<br>4. அதிகப் பாடல்கள் பாடுபவர் வெற்றியாளர்.";
   h3.before(img, title, rules);
 }
+
+// மௌனம் பேசியதே: கிஃப் & விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("மௌனம் பேசியதே")) continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+  img.src = "mounam.webp";
+  img.alt = "மௌனம் பேசியதே போட்டி";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. ஒருவர் ஒரு சீட்டு எடுக்க வேண்டும். அதில் ஒரு சொல் எழுதப்பட்டிருக்கும்.<br>2. அவர் வாயால் சொல்லாமல், நடித்துக் காட்ட வேண்டும்.<br>3. மற்றொருவர் அந்தச் சொல்லைக் கண்டுபிடித்துச் சொல்ல வேண்டும்.<br>4. குறைந்த நேரத்தில் கண்டுபிடிப்பவர்கள் வெற்றியாளர்கள்.";
+  h3.before(img, title, rules);
+}
+
+// 200 மீட்டர்: index.html-ல் உள்ள கிஃப்களுக்குப் பதிலாகச் சிறிய WebP
+document.querySelectorAll(".slide img").forEach(img => {
+  for (const attr of ["src", "data-src"]) {
+    const v = img.getAttribute(attr);
+    if (v === "200m-boys.gif") img.setAttribute(attr, v.replace(".gif", ".webp"));
+  }
+});
