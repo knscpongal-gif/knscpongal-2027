@@ -676,3 +676,20 @@ for (const s of document.querySelectorAll(".slide")) {
   img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
   head?.before(img);
 }
+
+// பாட்டுக்குப் பாட்டு: கிஃப் & விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("பாட்டுக்குப் பாட்டு")) continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+  img.src = "paattu.gif";
+  img.alt = "பாட்டுக்குப் பாட்டு போட்டி";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. நடுவர் சொல்லும் தமிழ் எழுத்தில் தொடங்கும் பாடலைப் பாட வேண்டும்.<br>2. இரண்டு வரிகள் பாட வேண்டும்.<br>3. எழுத்தைச் சொன்ன பிறகு 1 நிமிடத்துக்கு மேல் பாடாமல் இருந்தால் அவுட்.<br>4. அதிகப் பாடல்கள் பாடுபவர் வெற்றியாளர்.";
+  h3.before(img, title, rules);
+}
