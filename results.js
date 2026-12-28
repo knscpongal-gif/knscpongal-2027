@@ -599,3 +599,20 @@ for (const s of document.querySelectorAll(".slide")) {
   rules.innerHTML = "1. தலையில் ஒரு வாளியை வைத்துக்கொள்ள வேண்டும்.<br>2. வாளியை எடுக்கக் கூடாது.<br>3. குச்சியால் பலூனைத் தட்டித் தட்டி வாளிக்குள் போட வேண்டும்.<br>4. குறைந்த நேரத்தில் போடுபவர் வெற்றியாளர்.";
   h3.before(img, title, rules);
 }
+
+// பறக்கும் கம்பளம்: கிஃப் & விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("பறக்கும் கம்பளம்")) continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+  img.src = "parakkum-kambalam.gif";
+  img.alt = "பறக்கும் கம்பளம் போட்டி";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. ஒரு சாக்கின் மீது உட்கார வேண்டும்.<br>2. உட்கார்ந்த நிலையிலேயே சாக்கோடு இழுத்துக்கொண்டு சென்று, முடிவுக் கோட்டைக் கடக்க வேண்டும்.<br>3. எழுந்திருக்கக் கூடாது.";
+  h3.before(img, title, rules);
+}
