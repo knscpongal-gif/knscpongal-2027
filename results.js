@@ -616,3 +616,37 @@ for (const s of document.querySelectorAll(".slide")) {
   rules.innerHTML = "1. ஒரு சாக்கின் மீது உட்கார வேண்டும்.<br>2. உட்கார்ந்த நிலையிலேயே சாக்கோடு இழுத்துக்கொண்டு சென்று, முடிவுக் கோட்டைக் கடக்க வேண்டும்.<br>3. எழுந்திருக்கக் கூடாது.";
   h3.before(img, title, rules);
 }
+
+// ஒற்றைக் கால் குதிரை: கிஃப் & விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("ஒற்றைக் கால் குதிரை")) continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+  img.src = "ottrai-kaal.gif";
+  img.alt = "ஒற்றைக் கால் குதிரை போட்டி";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. தொடக்கக் கோட்டிலிருந்து நொண்டி அடித்துக்கொண்டு வர வேண்டும்.<br>2. முடிவுக் கோட்டில் உள்ள குர்குரே பாக்கெட்டை வாயால் கடித்து எடுக்க வேண்டும்.<br>3. இரண்டு கால்களையும் கீழே வைத்தால் அவுட்.<br>4. கையைக் கீழே வைத்தால் அவுட்.<br>5. முதலில் எடுக்கும் மூன்று பேருக்கு 1, 2, 3 ஆம் இடங்கள்.";
+  h3.before(img, title, rules);
+}
+
+// புடிச்சுக்கோ கடிச்சுக்கோ: விதிமுறைகள் (pudichuko.gif ஏற்றினால் படமும் வரும்)
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("புடிச்சுக்கோ")) continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+  img.src = "pudichuko.gif";
+  img.alt = "புடிச்சுக்கோ கடிச்சுக்கோ போட்டி";
+  img.onerror = () => { if (img.getAttribute("src")) img.style.display = "none"; };
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. கைகள் பின்னால் கட்டப்படும்.<br>2. இடுப்பில் கயிறு கட்டித் தொங்கவிடப்படும். கயிற்றின் நுனியில் முறுக்கு கட்டப்படும்.<br>3. கயிற்றை ஆட்டி, முறுக்கை வாயால் கடித்துச் சாப்பிட வேண்டும்.<br>4. முதலில் சாப்பிட்டு முடிப்பவர் வெற்றியாளர்.";
+  h3.before(img, title, rules);
+}
