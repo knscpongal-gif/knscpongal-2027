@@ -718,3 +718,20 @@ document.querySelectorAll(".slide img").forEach(img => {
     if (v === "200m-boys.gif") img.setAttribute(attr, v.replace(".gif", ".webp"));
   }
 });
+
+// அரும்புகளின் அலங்காரம்: படம் & அன்பான குறிப்பு
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("அரும்புகளின்")) continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+  img.src = "arumbugal.webp";
+  img.alt = "அரும்புகளின் அலங்காரம்";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  title.textContent = "🌸 செல்லக் குழந்தைகளுக்கு";
+  rules.className = "rules";
+  rules.innerHTML = "உங்களுக்குப் பிடித்த வேஷம் போட்டுக்கொண்டு வாங்க.<br>மேடையில் அழகாக நடந்து, ஆசையாக நடித்துக் காட்டுங்க.<br>நன்றாக நடிக்கும் செல்லங்களுக்குப் பரிசு! 🎁";
+  h3.before(img, title, rules);
+}
