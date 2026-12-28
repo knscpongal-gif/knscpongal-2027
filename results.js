@@ -582,3 +582,20 @@ for (const s of document.querySelectorAll(".slide")) {
   rules.innerHTML = "1. நூலில் கோர்க்கப்பட்ட பேப்பர் கப் பயன்படுத்தப்படும்.<br>2. தொடக்கக் கோட்டில் ஆரம்பிக்க வேண்டும்.<br>3. கப்பை வாயால் ஊதியே முடிவுக் கோடு வரை கொண்டு செல்ல வேண்டும்.<br>4. குறைந்த நேரத்தில் கொண்டு செல்பவருக்குப் பரிசு.";
   h3.before(img, title, rules);
 }
+
+// தலைக்கு வந்தது: கிஃப் & விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("தலைக்கு வந்தது")) continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+  img.src = "thalai-bucket.gif";
+  img.alt = "தலையில் வாளி பலூன் போட்டி";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. தலையில் ஒரு வாளியை வைத்துக்கொள்ள வேண்டும்.<br>2. வாளியை எடுக்கக் கூடாது.<br>3. குச்சியால் பலூனைத் தட்டித் தட்டி வாளிக்குள் போட வேண்டும்.<br>4. குறைந்த நேரத்தில் போடுபவர் வெற்றியாளர்.";
+  h3.before(img, title, rules);
+}
