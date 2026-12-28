@@ -650,3 +650,29 @@ for (const s of document.querySelectorAll(".slide")) {
   rules.innerHTML = "1. கைகள் பின்னால் கட்டப்படும்.<br>2. இடுப்பில் கயிறு கட்டித் தொங்கவிடப்படும். கயிற்றின் நுனியில் முறுக்கு கட்டப்படும்.<br>3. கயிற்றை ஆட்டி, முறுக்கை வாயால் கடித்துச் சாப்பிட வேண்டும்.<br>4. முதலில் சாப்பிட்டு முடிப்பவர் வெற்றியாளர்.";
   h3.before(img, title, rules);
 }
+
+// நீதானா அந்த குயில்: விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("அந்த குயில்")) continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const title = document.createElement("h3"), rules = document.createElement("p");
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. ஒரு பாடலைப் பாட வேண்டும்.<br>2. நன்றாகப் பாடுபவருக்குப் பரிசு.";
+  h3.before(title, rules);
+}
+
+// நீதானா அந்த குயில்: கிஃப்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("அந்த குயில்")) continue;
+  const head = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("விதிமுறைகள்"));
+  const img = document.createElement("img");
+  img.src = "kuyil.gif";
+  img.alt = "குயில்";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  head?.before(img);
+}
