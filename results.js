@@ -735,3 +735,20 @@ for (const s of document.querySelectorAll(".slide")) {
   rules.innerHTML = "உங்களுக்குப் பிடித்த வேஷம் போட்டுக்கொண்டு வாங்க.<br>மேடையில் அழகாக நடந்து, ஆசையாக நடித்துக் காட்டுங்க.<br>நன்றாக நடிக்கும் செல்லங்களுக்குப் பரிசு! 🎁";
   h3.before(img, title, rules);
 }
+
+// முயலாமை (மெதுவான பைக் பந்தயம்): படம் & விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || h1.textContent.trim() !== "முயலாமை") continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+  img.src = "muyal-aamai.webp";
+  img.alt = "மெதுவான பைக் பந்தயம்";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. தொடக்கக் கோட்டில் பைக்குடன் தயாராக நிற்க வேண்டும்.<br>2. விசில் அடித்ததும் காலை எடுத்து பைக்கில் வைத்துக்கொள்ள வேண்டும்.<br>3. நடுவில் காலைக் கீழே வைத்தால் அவுட்.<br>4. முடிவுக் கோட்டைக் கடைசியாகக் கடப்பவர் வெற்றியாளர்.";
+  h3.before(img, title, rules);
+}
