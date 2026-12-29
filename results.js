@@ -752,3 +752,37 @@ for (const s of document.querySelectorAll(".slide")) {
   rules.innerHTML = "1. தொடக்கக் கோட்டில் பைக்குடன் தயாராக நிற்க வேண்டும்.<br>2. விசில் அடித்ததும் காலை எடுத்து பைக்கில் வைத்துக்கொள்ள வேண்டும்.<br>3. நடுவில் காலைக் கீழே வைத்தால் அவுட்.<br>4. முடிவுக் கோட்டைக் கடைசியாகக் கடப்பவர் வெற்றியாளர்.";
   h3.before(img, title, rules);
 }
+
+// தட்டி தட்டி சேர்த்தேன்: கிஃப் & விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("தட்டி தட்டி")) continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+  img.src = "thatti.webp";
+  img.alt = "தட்டி தட்டி சேர்த்தேன் போட்டி";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:55vh;object-fit:contain";
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. ஒரு பெரிய வட்டத்துக்குள் கிளாஸ்கள் வைக்கப்பட்டிருக்கும்.<br>2. பலூனைக் கீழே விழாமல் தட்டிக்கொண்டே இருக்க வேண்டும்.<br>3. அதே நேரத்தில் கிளாஸ்களை எடுத்துச் சிறிய வட்டத்துக்குள் வைக்க வேண்டும்.<br>4. பலூனைத் தட்டும்போது பெரிய வட்டத்தைத் தாண்டி வெளியே சென்றால் அவுட்.<br>5. குறைந்த நேரத்தில் முடிப்பவர் வெற்றியாளர்.";
+  h3.before(img, title, rules);
+}
+
+// மூச்ச புடி கப்ப முடி: கிஃப் & விதிமுறைகள்
+for (const s of document.querySelectorAll(".slide")) {
+  const h1 = s.querySelector("h1");
+  if (!h1 || !h1.textContent.includes("மூச்ச புடி")) continue;
+  const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+  if (!h3) continue;
+  const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+  img.src = "mavu.webp";
+  img.alt = "அரிசி மாவு கடத்தும் போட்டி";
+  img.loading = "lazy";
+  img.style.cssText = "width:100%;max-width:600px;max-height:55vh;object-fit:contain";
+  title.textContent = "போட்டி விதிமுறைகள்";
+  rules.className = "rules";
+  rules.innerHTML = "1. கைகள் பின்னால் கட்டப்பட்டிருக்கும்.<br>2. தட்டில் உள்ள அரிசி மாவை, வாயில் அட்டையைப் பிடித்து எடுக்க வேண்டும்.<br>3. அதை இன்னொருவருக்குக் கடத்த வேண்டும்.<br>4. அவர் சிறிது தூரம் நடந்து சென்று, அடுத்த தட்டில் போட வேண்டும்.<br>5. யார் சீக்கிரம் போடுகிறார்களோ அவர்களே வெற்றியாளர்.";
+  h3.before(img, title, rules);
+}
