@@ -786,3 +786,25 @@ for (const s of document.querySelectorAll(".slide")) {
   rules.innerHTML = "1. கைகள் பின்னால் கட்டப்பட்டிருக்கும்.<br>2. தட்டில் உள்ள அரிசி மாவை, வாயில் அட்டையைப் பிடித்து எடுக்க வேண்டும்.<br>3. அதை இன்னொருவருக்குக் கடத்த வேண்டும்.<br>4. அவர் சிறிது தூரம் நடந்து சென்று, அடுத்த தட்டில் போட வேண்டும்.<br>5. யார் சீக்கிரம் போடுகிறார்களோ அவர்களே வெற்றியாளர்.";
   h3.before(img, title, rules);
 }
+
+// தூக்குடா கைப்புள்ள & வலையில் விழுந்த பந்து
+for (const [key, src, html] of [
+  ["தூக்குடா", "sengal.webp", "1. ஒரு செங்கலைக் கையில் தூக்கிப் பிடித்து நிற்க வேண்டும்.<br>2. கையைக் கீழே இறக்கினால் அவுட்.<br>3. அதிக நேரம் பிடித்து நிற்பவர் வெற்றியாளர்."],
+  ["வலையில் விழுந்த", "valai-panthu.jpg", "1. ஒரு குச்சியில் சற்று உயரத்தில் கூடை கட்டப்பட்டிருக்கும்.<br>2. சிறிது தூரத்தில் போடப்பட்ட கோட்டிலிருந்து பந்தைக் கூடைக்குள் போட வேண்டும்.<br>3. அதிக முறை போடும் குழந்தை வெற்றியாளர்."]
+]) {
+  for (const s of document.querySelectorAll(".slide")) {
+    const h1 = s.querySelector("h1");
+    if (!h1 || !h1.textContent.includes(key)) continue;
+    const h3 = [...s.querySelectorAll("h3")].find(h => h.textContent.includes("முடிவுகள்"));
+    if (!h3) continue;
+    const img = document.createElement("img"), title = document.createElement("h3"), rules = document.createElement("p");
+    img.src = src;
+    img.alt = h1.textContent;
+    img.loading = "lazy";
+    img.style.cssText = "width:100%;max-width:600px;max-height:45vh;object-fit:contain";
+    title.textContent = "போட்டி விதிமுறைகள்";
+    rules.className = "rules";
+    rules.innerHTML = html;
+    h3.before(img, title, rules);
+  }
+}
